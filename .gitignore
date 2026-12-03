@@ -1,0 +1,26 @@
+# course material
+*.pdf
+brain-dump.md
+
+# data and models
+data/
+models/
+*.faiss
+*.npy
+*.safetensors
+*.bin
+*.gguf
+
+# python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# editors / os
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
