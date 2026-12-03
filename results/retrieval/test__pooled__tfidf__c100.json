@@ -1,0 +1,17 @@
+{
+  "run": "test__pooled__tfidf__c100",
+  "split": "test",
+  "setting": "pooled",
+  "retriever": "tfidf",
+  "chunk_size": 100,
+  "overlap": 20,
+  "questions": 297,
+  "seconds": 4.5,
+  "recall": {
+    "R@1": 61.28,
+    "R@5": 88.55,
+    "R@10": 93.94,
+    "R@20": 96.63,
+    "R@50": 98.65
+  }
+}

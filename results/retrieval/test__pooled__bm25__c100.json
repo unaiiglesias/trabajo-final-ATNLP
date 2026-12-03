@@ -1,0 +1,17 @@
+{
+  "run": "test__pooled__bm25__c100",
+  "split": "test",
+  "setting": "pooled",
+  "retriever": "bm25",
+  "chunk_size": 100,
+  "overlap": 20,
+  "questions": 297,
+  "seconds": 4.3,
+  "recall": {
+    "R@1": 69.02,
+    "R@5": 92.26,
+    "R@10": 96.97,
+    "R@20": 97.98,
+    "R@50": 98.99
+  }
+}
