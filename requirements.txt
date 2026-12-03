@@ -4,3 +4,7 @@ bm25s==0.3.17
 PyStemmer==3.1.0
 scikit-learn==1.9.1
 numpy==2.5.5
+torch==2.14.1  # CUDA build: pip install torch --index-url https://download.pytorch.org/whl/cu130
+sentence-transformers==6.3.0
+transformers==5.25.1
+faiss-cpu==1.16.0

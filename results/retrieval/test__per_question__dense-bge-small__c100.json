@@ -1,0 +1,17 @@
+{
+  "run": "test__per_question__dense-bge-small__c100",
+  "split": "test",
+  "setting": "per_question",
+  "retriever": "dense:bge-small",
+  "chunk_size": 100,
+  "overlap": 20,
+  "questions": 297,
+  "seconds": 155.8,
+  "recall": {
+    "R@1": 69.36,
+    "R@5": 96.97,
+    "R@10": 97.98,
+    "R@20": 99.66,
+    "R@50": 99.66
+  }
+}

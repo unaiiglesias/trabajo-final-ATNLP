@@ -26,10 +26,18 @@ KS = (1, 5, 10, 20, 50)
 
 
 def run_per_question(questions, chunks, retriever_name, top_n):
+    # one retriever object for all questions (index() replaces the previous index),
+    # so dense models are loaded only once
+    retriever = make_retriever(retriever_name)
+    dense = getattr(retriever, "dense", retriever)
+    if hasattr(dense, "encode_passages"):
+        # encode all passages of the split in big batches first (much faster on GPU)
+        all_docs = sorted(set(doc for q in questions for doc in q["docs"]))
+        dense.encode_passages([p["text"] for p in chunks.get_many(all_docs)])
+
     results = []
     for q in questions:
         passages = chunks.get_many(q["docs"])
-        retriever = make_retriever(retriever_name)
         retriever.index([p["text"] for p in passages])
         hits = retriever.search(q["question"], k=top_n)
         results.append([(passages[i], score) for i, score in hits])
@@ -84,7 +92,8 @@ def main():
         rows.append({"id": q["id"], "question": q["question"], "passages": passages})
 
     recall = recall_at_k(hits_per_question, KS)
-    run_name = f"{args.split}__{args.setting}__{args.retriever}__c{args.chunk_size}"
+    retriever_name = args.retriever.replace(":", "-")  # ":" is not allowed in Windows file names
+    run_name = f"{args.split}__{args.setting}__{retriever_name}__c{args.chunk_size}"
     metrics = {
         "run": run_name,
         "split": args.split,
