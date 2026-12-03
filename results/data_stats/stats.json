@@ -1,0 +1,24 @@
+{
+  "test": {
+    "questions": 297,
+    "unique_docs": 593,
+    "docs_per_question_mean": 2.04040404040404,
+    "docs_per_question_max": 7,
+    "questions_without_docs": 0,
+    "doc_words_mean": 4499.575042158516,
+    "doc_words_median": 3269,
+    "doc_words_max": 19104,
+    "answer_in_docs_pct": 99.66329966329967
+  },
+  "val_dev500": {
+    "questions": 500,
+    "unique_docs": 655,
+    "docs_per_question_mean": 1.442,
+    "docs_per_question_max": 5,
+    "questions_without_docs": 0,
+    "doc_words_mean": 4869.850381679389,
+    "doc_words_median": 3775,
+    "doc_words_max": 20655,
+    "answer_in_docs_pct": 97.6
+  }
+}

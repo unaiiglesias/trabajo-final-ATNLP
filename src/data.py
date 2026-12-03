@@ -1,5 +1,6 @@
 """Helpers to load TriviaQA (Wikipedia domain) and our processed splits."""
 
+import hashlib
 import json
 import os
 
@@ -60,8 +61,36 @@ def to_scorer_format(questions):
     return {"Version": 1.0, "Domain": "Wikipedia", "VerifiedEval": False, "Data": data}
 
 
+# Characters that are not allowed in Windows file names. Some TriviaQA evidence files
+# contain them (e.g. "Do_They_Know_It's_Christmas?.txt" or "Chevrolet_C/K.txt"), so we
+# percent-encode them when extracting the archive (see scripts/extract_evidence.py).
+# Also, Windows file names are case-insensitive and some documents only differ in
+# case, so we add a short hash of the original name to make every name unique.
+UNSAFE_CHARS = '%<>:"/\\|?*'
+
+
+def safe_filename(filename):
+    """Turn a TriviaQA evidence filename into a unique name that works on every OS.
+
+    Example: "Chevrolet_C/K.txt" -> "Chevrolet_C%2FK__1a2b3c4d.txt"
+    """
+    out = []
+    for ch in filename:
+        if ch in UNSAFE_CHARS:
+            out.append("%{:02X}".format(ord(ch)))
+        else:
+            out.append(ch)
+    name = "".join(out)
+    short_hash = hashlib.md5(filename.encode("utf-8")).hexdigest()[:8]
+    base, ext = os.path.splitext(name)
+    return f"{base}__{short_hash}{ext}"
+
+
 def read_evidence(filename, evidence_dir):
-    """Read the text of one Wikipedia evidence document."""
-    path = os.path.join(evidence_dir, filename)
+    """Read the text of one Wikipedia evidence document.
+
+    `filename` is the original name from the dataset ("Filename" field).
+    """
+    path = os.path.join(evidence_dir, safe_filename(filename))
     with open(path, encoding="utf-8") as f:
         return f.read()
