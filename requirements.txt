@@ -1,2 +1,6 @@
 pytest==9.2.0
 matplotlib==3.11.2
+bm25s==0.3.17
+PyStemmer==3.1.0
+scikit-learn==1.9.1
+numpy==2.5.5
