@@ -1,3 +1,25 @@
 \section{Introduction}
 
-	odo{introduction}
+Open-domain question answering is the task of answering factual questions using a large collection of text, such as Wikipedia \citep{voorhees2000}.
+A common way to solve it is to split the system in two parts: a \emph{retriever}, which looks for the pieces of text that may contain the answer, and a \emph{reader}, which extracts the answer from them \citep{chen-etal-2017-reading}.
+The retriever can be sparse, based on the words that the question and the text share (TF-IDF or BM25), or dense, based on the similarity between their embeddings \citep{karpukhin-etal-2020-dense}.
+
+Large language models (LLMs) can answer many of these questions from memory, but they can also give wrong answers with confidence.
+Retrieval-Augmented Generation (RAG) tries to reduce this problem: the retrieved text is added to the input of a generative model, which then writes the answer \citep{lewis2020rag,gao2023survey}.
+The quality of the final answer therefore depends on both parts, and it is useful to evaluate them separately.
+
+In this project we build and evaluate a RAG system on TriviaQA \citep{joshi-etal-2017-triviaqa}, using its Wikipedia domain.
+TriviaQA contains questions written by trivia enthusiasts, with evidence documents that were collected independently of the questions.
+These documents are often whole Wikipedia articles, which are too long to be used directly as context, so we split them into short passages and retrieve only the most relevant ones.
+
+We want to answer the following questions:
+\begin{itemize}
+  \item Which retrieval method finds the answer most often?
+  \item How much does retrieval improve the answers of different LLMs, compared with using no context and with using passages that are known to contain the answer?
+  \item When does retrieval help, and when does it make the answers worse?
+\end{itemize}
+
+To answer them, we compare sparse, dense and hybrid retrievers, and three small open LLMs.
+We also explore two extensions: a reranker that sorts the retrieved passages again, and an LLM that judges the answers, because the official metrics can mark a correct answer as wrong if it is worded differently.
+
+\todo{two or three sentences with the main findings}
