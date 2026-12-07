@@ -5,6 +5,7 @@ in results/analysis/<split>/:
 - qa_scores.md, qa_scores.csv   EM and F1 of every run
 - retrieval_vs_qa.md            was the answer retrieved? was the model right?
 - rag_vs_closed_book.md         questions where retrieval helps or hurts
+- reranker.md                   Recall@k before and after the reranker
 - examples.md                   example questions of each type
 - em_vs_k.png, recall.png       plots
 
@@ -173,6 +174,25 @@ def write_rag_vs_closed_book(runs, rag_runs, out_dir):
     save_text(out_dir, "rag_vs_closed_book.md", text + markdown_table(header, rows))
 
 
+def write_reranker(retrieval_dir, split, out_dir):
+    """Recall@k of the retrieval runs that were reranked, before and after."""
+    header, rows = None, []
+    for file in sorted(glob.glob(os.path.join(retrieval_dir, f"{split}__*+*.json"))):
+        with open(file, encoding="utf-8") as f:
+            after = json.load(f)
+        base_name = after["run"].replace("+" + after["retriever"].split("+")[1], "")
+        with open(os.path.join(retrieval_dir, base_name + ".json"), encoding="utf-8") as f:
+            before = json.load(f)
+        header = ["setting", "retriever"] + list(after["recall"]) + ["reranking ms/question"]
+        before_row = [before["setting"], before["retriever"]] + list(before["recall"].values()) + ["-"]
+        if before_row not in rows:
+            rows.append(before_row)
+        rows.append([after["setting"], after["retriever"]] + list(after["recall"].values())
+                    + [after["rerank_ms_per_question"]])
+    if rows:
+        save_text(out_dir, "reranker.md", markdown_table(header, rows))
+
+
 # ---------- examples ----------
 
 def write_examples(runs, rag_runs, out_dir, n_examples):
@@ -205,12 +225,14 @@ def write_examples(runs, rag_runs, out_dir, n_examples):
 # ---------- plots ----------
 
 def get_line_style(retriever):
-    """Plot style of a retriever such as "bm25", "dense-bge-small" or "hybrid-qwen3-emb"."""
-    color, marker = STYLES[retriever.split("-")[0]]
+    """Plot style of a retriever such as "bm25", "dense-bge-small" or "bm25+minilm" (with a reranker)."""
+    color, marker = STYLES[retriever.split("+")[0].split("-")[0]]
     style = {"color": color, "marker": marker, "linestyle": "-", "linewidth": 2, "markersize": 7}
     if "qwen3" in retriever:  # same color as the other embedding model, but dashed and hollow
         style["linestyle"] = "--"
         style["markerfacecolor"] = "white"
+    if "+" in retriever:
+        style["linestyle"] = "-."
     return style
 
 
@@ -261,7 +283,9 @@ def plot_recall(retrieval_dir, split, path):
     results = []
     for file in sorted(glob.glob(os.path.join(retrieval_dir, f"{split}__*__c100.json"))):
         with open(file, encoding="utf-8") as f:
-            results.append(json.load(f))
+            result = json.load(f)
+        if "+" not in result["retriever"]:  # the runs with a reranker have their own table
+            results.append(result)
     if not results:
         print("No retrieval results for", split)
         return
@@ -298,6 +322,7 @@ def main():
     out_dir = os.path.join(args.out_dir, args.split)
     os.makedirs(out_dir, exist_ok=True)
     plot_recall(args.retrieval_dir, args.split, os.path.join(out_dir, "recall.png"))
+    write_reranker(args.retrieval_dir, args.split, out_dir)
 
     runs = load_qa_runs(args.qa_dir, args.split)
     if not runs:

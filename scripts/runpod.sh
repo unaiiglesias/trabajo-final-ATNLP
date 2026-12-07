@@ -1,10 +1,13 @@
 #!/bin/bash
 # QA experiments on a rented GPU (RunPod). Same models and settings as notebooks/colab_qa.ipynb
 #
+# A retriever can have a reranker, e.g. dense:bge-small+minilm
+#
 # Usage (from the project folder):
 #   bash scripts/runpod.sh setup                    install the libraries and prepare the data
 #   bash scripts/runpod.sh check                    quick check with 20 questions
 #   bash scripts/runpod.sh val                      validation runs, to choose the retriever and k
+#   bash scripts/runpod.sh val bm25+minilm          validation runs with other retrievers
 #   bash scripts/runpod.sh test dense:bge-small 5   test runs with the chosen retriever and k
 #   bash scripts/runpod.sh pack                     put the results in qa_results.tar.gz
 
@@ -23,9 +26,15 @@ run_name() {
     echo "$1__${SETTING}__${2//:/-}__c100"
 }
 
-# run the retriever, unless its passages already exist
+# run the retriever (and the reranker, if it has one), unless its passages already exist
 retrieve() {
-    if [ ! -f "data/retrieval/$(run_name "$1" "$2").jsonl" ]; then
+    if [ -f "data/retrieval/$(run_name "$1" "$2").jsonl" ]; then
+        return
+    fi
+    if [[ "$2" == *+* ]]; then
+        retrieve "$1" "${2%+*}"
+        python scripts/rerank.py --run "$(run_name "$1" "${2%+*}")" --reranker "${2##*+}"
+    else
         python scripts/eval_retrieval.py --split "$1" --setting "$SETTING" --retriever "$2"
     fi
 }
@@ -56,7 +65,7 @@ check() {
 
 val() {
     names=""
-    for retriever in $RETRIEVERS; do
+    for retriever in ${*:-$RETRIEVERS}; do
         retrieve val_dev500 "$retriever"
         names="$names $(run_name val_dev500 "$retriever")"
     done
@@ -88,8 +97,8 @@ fi
 case "$1" in
     setup) setup ;;
     check) check ;;
-    val)   val ;;
+    val)   shift; val "$@" ;;
     test)  run_test "$2" "$3" ;;
-    pack)  tar -czf qa_results.tar.gz results/qa && echo "Created qa_results.tar.gz" ;;
+    pack)  tar -czf qa_results.tar.gz results/qa results/retrieval && echo "Created qa_results.tar.gz" ;;
     *)     echo "Usage: bash scripts/runpod.sh {setup|check|val|test|pack}"; exit 1 ;;
 esac
