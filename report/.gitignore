@@ -1,0 +1,12 @@
+# LaTeX build files
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
+
+# the main .gitignore ignores all PDFs, but the figures are needed
+!figures/*.pdf
