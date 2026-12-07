@@ -1,0 +1,17 @@
+{
+  "run": "test__pooled__dense-bge-small__c100",
+  "split": "test",
+  "setting": "pooled",
+  "retriever": "dense:bge-small",
+  "chunk_size": 100,
+  "overlap": 20,
+  "questions": 297,
+  "seconds": 149.1,
+  "recall": {
+    "R@1": 68.01,
+    "R@5": 95.96,
+    "R@10": 97.98,
+    "R@20": 99.33,
+    "R@50": 99.66
+  }
+}
