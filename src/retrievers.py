@@ -144,19 +144,20 @@ class HybridRetriever:
         return best[:k]
 
 
-# short names for the embedding models we compare: (hugging face id, query prompt)
+# short names for the embedding models we compare: (hugging face id, query prompt, batch size)
 # A query prompt of None means we keep the prompts configured in the model itself.
 DENSE_MODELS = {
     # the bge model card recommends this instruction for short queries -> passages
-    "bge-small": ("BAAI/bge-small-en-v1.5", "Represent this sentence for searching relevant passages: "),
-    "qwen3-emb": ("Qwen/Qwen3-Embedding-0.6B", None),
+    "bge-small": ("BAAI/bge-small-en-v1.5", "Represent this sentence for searching relevant passages: ", 64),
+    # small batch: with 64 it ran out of memory on the Colab T4 (some passages have > 1000 tokens)
+    "qwen3-emb": ("Qwen/Qwen3-Embedding-0.6B", None, 8),
 }
 
 
 def make_dense(short_name):
-    model_name, query_prompt = DENSE_MODELS[short_name]
+    model_name, query_prompt, batch_size = DENSE_MODELS[short_name]
     cache_file = os.path.join("data", "embeddings", short_name + ".npz")
-    return DenseRetriever(model_name, query_prompt=query_prompt, cache_file=cache_file)
+    return DenseRetriever(model_name, batch_size=batch_size, query_prompt=query_prompt, cache_file=cache_file)
 
 
 def text_key(text):
