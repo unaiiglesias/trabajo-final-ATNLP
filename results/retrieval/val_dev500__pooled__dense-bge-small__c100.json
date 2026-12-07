@@ -1,0 +1,17 @@
+{
+  "run": "val_dev500__pooled__dense-bge-small__c100",
+  "split": "val_dev500",
+  "setting": "pooled",
+  "retriever": "dense:bge-small",
+  "chunk_size": 100,
+  "overlap": 20,
+  "questions": 500,
+  "seconds": 18.1,
+  "recall": {
+    "R@1": 49.2,
+    "R@5": 79.6,
+    "R@10": 87.8,
+    "R@20": 91.6,
+    "R@50": 96.0
+  }
+}

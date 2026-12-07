@@ -1,0 +1,26 @@
+| split | setting | chunk | retriever | R@1 | R@5 | R@10 | R@20 | R@50 | seconds |
+|---|---|---|---|---|---|---|---|---|---|
+| test | per_question | 100 | bm25 | 67.0 | 90.57 | 95.62 | 98.32 | 99.66 | 5.2 |
+| test | per_question | 100 | dense:bge-small | 69.36 | 96.97 | 97.98 | 99.66 | 99.66 | 155.8 |
+| test | per_question | 100 | dense:qwen3-emb | 82.49 | 96.63 | 98.65 | 99.33 | 99.66 | 2915.6 |
+| test | per_question | 100 | hybrid:bge-small | 77.44 | 96.3 | 98.32 | 99.66 | 99.66 | 155.5 |
+| test | per_question | 100 | hybrid:qwen3-emb | 77.78 | 96.63 | 98.32 | 99.33 | 99.66 | 72.2 |
+| test | per_question | 100 | tfidf | 64.31 | 92.26 | 96.63 | 97.98 | 99.33 | 4.0 |
+| test | pooled | 100 | bm25 | 69.02 | 92.26 | 96.97 | 97.98 | 98.99 | 4.3 |
+| test | pooled | 100 | dense:bge-small | 68.01 | 95.96 | 97.98 | 99.33 | 99.66 | 149.1 |
+| test | pooled | 100 | dense:qwen3-emb | 82.49 | 96.3 | 98.65 | 99.33 | 99.66 | 1988.3 |
+| test | pooled | 100 | hybrid:bge-small | 75.42 | 94.95 | 99.33 | 99.66 | 99.66 | 152.6 |
+| test | pooled | 100 | hybrid:qwen3-emb | 77.1 | 95.29 | 97.98 | 99.33 | 99.66 | 33.5 |
+| test | pooled | 100 | tfidf | 61.28 | 88.55 | 93.94 | 96.63 | 98.65 | 4.5 |
+| val_dev500 | per_question | 100 | bm25 | 44.6 | 75.4 | 84.0 | 90.2 | 95.8 | 7.1 |
+| val_dev500 | per_question | 100 | dense:bge-small | 52.6 | 82.8 | 90.2 | 93.6 | 96.0 | 162.6 |
+| val_dev500 | per_question | 100 | dense:qwen3-emb | 61.8 | 84.4 | 89.2 | 93.0 | 96.0 | 2285.7 |
+| val_dev500 | per_question | 100 | hybrid:bge-small | 57.8 | 81.4 | 89.0 | 93.0 | 96.4 | 71.5 |
+| val_dev500 | per_question | 100 | hybrid:qwen3-emb | 57.6 | 82.2 | 87.4 | 92.2 | 96.2 | 93.5 |
+| val_dev500 | per_question | 100 | tfidf | 51.2 | 73.2 | 81.8 | 90.2 | 95.6 | 5.5 |
+| val_dev500 | pooled | 100 | bm25 | 49.4 | 72.8 | 81.6 | 87.0 | 92.2 | 5.4 |
+| val_dev500 | pooled | 100 | dense:bge-small | 49.2 | 79.6 | 87.8 | 91.6 | 96.0 | 18.1 |
+| val_dev500 | pooled | 100 | dense:qwen3-emb | 61.0 | 83.6 | 88.6 | 92.4 | 95.8 | 43.1 |
+| val_dev500 | pooled | 100 | hybrid:bge-small | 57.0 | 80.2 | 87.2 | 91.6 | 95.6 | 25.2 |
+| val_dev500 | pooled | 100 | hybrid:qwen3-emb | 58.0 | 80.8 | 87.6 | 91.2 | 95.2 | 51.4 |
+| val_dev500 | pooled | 100 | tfidf | 42.2 | 69.4 | 78.6 | 84.8 | 91.2 | 6.8 |

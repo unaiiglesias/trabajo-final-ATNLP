@@ -1,0 +1,17 @@
+{
+  "run": "val_dev500__per_question__dense-bge-small__c100",
+  "split": "val_dev500",
+  "setting": "per_question",
+  "retriever": "dense:bge-small",
+  "chunk_size": 100,
+  "overlap": 20,
+  "questions": 500,
+  "seconds": 162.6,
+  "recall": {
+    "R@1": 52.6,
+    "R@5": 82.8,
+    "R@10": 90.2,
+    "R@20": 93.6,
+    "R@50": 96.0
+  }
+}
