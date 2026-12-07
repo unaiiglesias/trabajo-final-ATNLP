@@ -4,6 +4,9 @@
     retriever.search(query, k)      # -> list of (passage_index, score), best first
 """
 
+import hashlib
+import os
+
 import bm25s
 import numpy as np
 import Stemmer
@@ -51,11 +54,12 @@ class DenseRetriever:
     """Bi-encoder retrieval with sentence-transformers + a FAISS inner product index.
 
     Embeddings are normalised, so inner product = cosine similarity.
-    Passage embeddings are kept in memory (text -> vector), so a passage that is
+    Passage embeddings are kept in memory (md5 of the text -> vector), so a passage that is
     indexed again (e.g. a document shared by two questions) is not encoded twice.
+    If cache_file (.npz) is given they are also saved to disk and reused in the next runs.
     """
 
-    def __init__(self, model_name, batch_size=64, query_prompt=None, fp16=False):
+    def __init__(self, model_name, batch_size=64, query_prompt=None, fp16=False, cache_file=None):
         import torch
         from sentence_transformers import SentenceTransformer
 
@@ -70,24 +74,43 @@ class DenseRetriever:
             self.model.prompts["query"] = query_prompt
         self.batch_size = batch_size
         self.cache = {}
+        self.cache_file = cache_file
+        if cache_file is not None and os.path.exists(cache_file):
+            self.load_cache()
         self.index_ = None
+
+    def load_cache(self):
+        saved = np.load(self.cache_file)
+        self.cache = dict(zip(saved["keys"].tolist(), saved["vectors"]))
+        print(f"Loaded {len(self.cache)} embeddings from {self.cache_file}")
+
+    def save_cache(self):
+        folder = os.path.dirname(self.cache_file)
+        if folder:
+            os.makedirs(folder, exist_ok=True)
+        # write to a temporary file first, so a crash does not leave a broken cache
+        tmp_file = self.cache_file + ".tmp.npz"
+        np.savez(tmp_file, keys=np.array(list(self.cache.keys())), vectors=np.stack(list(self.cache.values())))
+        os.replace(tmp_file, self.cache_file)
 
     def encode_passages(self, texts):
         """Encode (and cache) all the passages that are not in the cache yet."""
-        new_texts = list(dict.fromkeys(t for t in texts if t not in self.cache))
+        new_texts = list(dict.fromkeys(t for t in texts if text_key(t) not in self.cache))
         if new_texts:
             vectors = self.model.encode_document(
                 new_texts, batch_size=self.batch_size, normalize_embeddings=True,
                 convert_to_numpy=True, show_progress_bar=len(new_texts) > 1000,
             )
             for text, vec in zip(new_texts, vectors):
-                self.cache[text] = vec.astype(np.float32)
+                self.cache[text_key(text)] = vec.astype(np.float32)
+            if self.cache_file is not None:
+                self.save_cache()
 
     def index(self, texts):
         import faiss
 
         self.encode_passages(texts)
-        matrix = np.stack([self.cache[t] for t in texts])
+        matrix = np.stack([self.cache[text_key(t)] for t in texts])
         self.index_ = faiss.IndexFlatIP(matrix.shape[1])
         self.index_.add(matrix)
 
@@ -132,7 +155,13 @@ DENSE_MODELS = {
 
 def make_dense(short_name):
     model_name, query_prompt = DENSE_MODELS[short_name]
-    return DenseRetriever(model_name, query_prompt=query_prompt)
+    cache_file = os.path.join("data", "embeddings", short_name + ".npz")
+    return DenseRetriever(model_name, query_prompt=query_prompt, cache_file=cache_file)
+
+
+def text_key(text):
+    """Short key that identifies a passage in the embedding cache."""
+    return hashlib.md5(text.encode("utf-8")).hexdigest()
 
 
 def top_k(scores, k):
