@@ -16,6 +16,7 @@ SETTING="per_question"
 
 VENV=/workspace/venv
 export HF_HOME=/workspace/huggingface  # where the models are downloaded
+export VLLM_USE_FLASHINFER_SAMPLER=0  # it does not compile on the pod, and greedy decoding does not need it
 
 # name of a retrieval run, e.g. test__per_question__dense-bge-small__c100
 run_name() {
