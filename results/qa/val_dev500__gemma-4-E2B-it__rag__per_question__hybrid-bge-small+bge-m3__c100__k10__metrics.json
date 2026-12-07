@@ -1,0 +1,14 @@
+{
+  "run": "val_dev500__gemma-4-E2B-it__rag__per_question__hybrid-bge-small+bge-m3__c100__k10",
+  "split": "val_dev500",
+  "model": "google/gemma-4-E2B-it",
+  "backend": "vllm",
+  "mode": "rag",
+  "retrieval": "val_dev500__per_question__hybrid-bge-small+bge-m3__c100",
+  "k": 10,
+  "questions": 500,
+  "no_context": 0,
+  "seconds": 13.7,
+  "exact_match": 64.2,
+  "f1": 71.04
+}

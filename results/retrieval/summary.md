@@ -4,6 +4,8 @@
 | test | per_question | 100 | dense:bge-small | 69.36 | 96.97 | 97.98 | 99.66 | 99.66 | 155.8 |
 | test | per_question | 100 | dense:qwen3-emb | 82.49 | 96.63 | 98.65 | 99.33 | 99.66 | 2915.6 |
 | test | per_question | 100 | hybrid:bge-small | 77.44 | 96.3 | 98.32 | 99.66 | 99.66 | 155.5 |
+| test | per_question | 100 | hybrid:bge-small+bge-m3 | 89.23 | 97.64 | 99.33 | 99.66 | 99.66 | 48.2 |
+| test | per_question | 100 | hybrid:bge-small+minilm | 83.16 | 96.63 | 98.32 | 99.33 | 99.66 | 4.1 |
 | test | per_question | 100 | hybrid:qwen3-emb | 77.78 | 96.63 | 98.32 | 99.33 | 99.66 | 72.2 |
 | test | per_question | 100 | tfidf | 64.31 | 92.26 | 96.63 | 97.98 | 99.33 | 4.0 |
 | test | pooled | 100 | bm25 | 69.02 | 92.26 | 96.97 | 97.98 | 98.99 | 4.3 |
@@ -16,6 +18,8 @@
 | val_dev500 | per_question | 100 | dense:bge-small | 52.6 | 82.8 | 90.2 | 93.6 | 96.0 | 162.6 |
 | val_dev500 | per_question | 100 | dense:qwen3-emb | 61.8 | 84.4 | 89.2 | 93.0 | 96.0 | 2285.7 |
 | val_dev500 | per_question | 100 | hybrid:bge-small | 57.8 | 81.4 | 89.0 | 93.0 | 96.4 | 71.5 |
+| val_dev500 | per_question | 100 | hybrid:bge-small+bge-m3 | 79.6 | 91.4 | 92.8 | 95.6 | 96.4 | 75.2 |
+| val_dev500 | per_question | 100 | hybrid:bge-small+minilm | 70.6 | 86.4 | 89.8 | 92.6 | 96.4 | 6.5 |
 | val_dev500 | per_question | 100 | hybrid:qwen3-emb | 57.6 | 82.2 | 87.4 | 92.2 | 96.2 | 93.5 |
 | val_dev500 | per_question | 100 | tfidf | 51.2 | 73.2 | 81.8 | 90.2 | 95.6 | 5.5 |
 | val_dev500 | pooled | 100 | bm25 | 49.4 | 72.8 | 81.6 | 87.0 | 92.2 | 5.4 |

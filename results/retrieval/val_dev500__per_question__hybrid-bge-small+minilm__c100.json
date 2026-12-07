@@ -1,0 +1,18 @@
+{
+  "run": "val_dev500__per_question__hybrid-bge-small+minilm__c100",
+  "split": "val_dev500",
+  "setting": "per_question",
+  "retriever": "hybrid:bge-small+minilm",
+  "chunk_size": 100,
+  "overlap": 20,
+  "questions": 500,
+  "seconds": 6.5,
+  "recall": {
+    "R@1": 70.6,
+    "R@5": 86.4,
+    "R@10": 89.8,
+    "R@20": 92.6,
+    "R@50": 96.4
+  },
+  "rerank_ms_per_question": 12.9
+}

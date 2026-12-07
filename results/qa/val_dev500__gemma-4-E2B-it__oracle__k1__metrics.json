@@ -1,0 +1,14 @@
+{
+  "run": "val_dev500__gemma-4-E2B-it__oracle__k1",
+  "split": "val_dev500",
+  "model": "google/gemma-4-E2B-it",
+  "backend": "vllm",
+  "mode": "oracle",
+  "retrieval": null,
+  "k": 1,
+  "questions": 500,
+  "no_context": 12,
+  "seconds": 3.1,
+  "exact_match": 67.0,
+  "f1": 72.12
+}

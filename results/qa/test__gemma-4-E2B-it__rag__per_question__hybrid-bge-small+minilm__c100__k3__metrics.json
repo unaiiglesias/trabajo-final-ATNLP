@@ -1,0 +1,14 @@
+{
+  "run": "test__gemma-4-E2B-it__rag__per_question__hybrid-bge-small+minilm__c100__k3",
+  "split": "test",
+  "model": "google/gemma-4-E2B-it",
+  "backend": "vllm",
+  "mode": "rag",
+  "retrieval": "test__per_question__hybrid-bge-small+minilm__c100",
+  "k": 3,
+  "questions": 297,
+  "no_context": 0,
+  "seconds": 3.2,
+  "exact_match": 75.76,
+  "f1": 84.38
+}

@@ -1,0 +1,14 @@
+{
+  "run": "val_dev500__Qwen3.5-4B__rag__per_question__dense-bge-small__c100__k5",
+  "split": "val_dev500",
+  "model": "Qwen/Qwen3.5-4B",
+  "backend": "vllm",
+  "mode": "rag",
+  "retrieval": "val_dev500__per_question__dense-bge-small__c100",
+  "k": 5,
+  "questions": 500,
+  "no_context": 0,
+  "seconds": 24.9,
+  "exact_match": 68.0,
+  "f1": 73.9
+}

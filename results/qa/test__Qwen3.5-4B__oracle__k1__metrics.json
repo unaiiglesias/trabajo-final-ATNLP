@@ -1,0 +1,14 @@
+{
+  "run": "test__Qwen3.5-4B__oracle__k1",
+  "split": "test",
+  "model": "Qwen/Qwen3.5-4B",
+  "backend": "vllm",
+  "mode": "oracle",
+  "retrieval": null,
+  "k": 1,
+  "questions": 297,
+  "no_context": 1,
+  "seconds": 4.0,
+  "exact_match": 79.46,
+  "f1": 87.19
+}
