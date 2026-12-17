@@ -3,6 +3,7 @@
 import hashlib
 import json
 import os
+from urllib.parse import unquote
 
 
 def load_triviaqa_json(path):
@@ -84,6 +85,17 @@ def safe_filename(filename):
     short_hash = hashlib.md5(filename.encode("utf-8")).hexdigest()[:8]
     base, ext = os.path.splitext(name)
     return f"{base}__{short_hash}{ext}"
+
+
+def original_filename(safe_name):
+    """Inverse of safe_filename(): remove the hash and decode the characters."""
+    base, ext = os.path.splitext(safe_name)
+    return unquote(base.rsplit("__", 1)[0]) + ext
+
+
+def list_evidence(evidence_dir):
+    """Original names of all the extracted evidence documents, always in the same order."""
+    return sorted(original_filename(name) for name in os.listdir(evidence_dir))
 
 
 def read_evidence(filename, evidence_dir):

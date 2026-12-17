@@ -39,7 +39,7 @@ RERANKER_STYLES = {
     "bge-m3": ("#4a3aa7", "D"),
 }
 # our main system, chosen on val_dev500. We take the examples from it
-MAIN_RETRIEVER = "per_question hybrid-bge-small+bge-m3"
+MAIN_RETRIEVER = "full hybrid-bge-small+bge-m3"
 MAIN_K = 5
 
 
@@ -262,8 +262,10 @@ def plot_em_vs_k(runs, path):
     fig, axes = plt.subplots(1, len(models), figsize=(4.5 * len(models), 4.2), sharey=True, squeeze=False)
     for ax, model in zip(axes[0], models):
         model_runs = [r for r in runs if r["model_name"] == model]
-        # the pooled corpus is left out of this plot, so there is one line per retriever
-        rag = [r for r in model_runs if r["retriever"].startswith("per_question")]
+        # only the full corpus is plotted (if there are runs), so there is one line per retriever
+        rag = [r for r in model_runs if r["mode"] == "rag"]
+        setting = "full" if any(r["retriever"].startswith("full ") for r in rag) else "per_question"
+        rag = [r for r in rag if r["retriever"].startswith(setting + " ")]
         for name in sorted({r["retriever"] for r in rag}):
             line = [r for r in rag if r["retriever"] == name]
             short = name.split()[1]

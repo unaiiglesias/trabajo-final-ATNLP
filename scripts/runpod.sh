@@ -6,16 +6,21 @@
 # Usage (from the project folder):
 #   bash scripts/runpod.sh setup                    install the libraries and prepare the data
 #   bash scripts/runpod.sh check                    quick check with 20 questions
+#   bash scripts/runpod.sh retrieval                all retrievers and rerankers over the full corpus
 #   bash scripts/runpod.sh val                      validation runs, to choose the retriever and k
 #   bash scripts/runpod.sh val bm25+minilm          validation runs with other retrievers
 #   bash scripts/runpod.sh test dense:bge-small 5   test runs with the chosen retriever and k
+#   bash scripts/runpod.sh test "bm25 hybrid:bge-small+bge-m3" "1 5"
 #   bash scripts/runpod.sh pack                     put the results in qa_results.tar.gz
 
 set -e  # stop at the first error
 
 MODELS="Qwen/Qwen3.5-2B Qwen/Qwen3.5-4B google/gemma-4-E2B-it"
-RETRIEVERS="bm25 dense:bge-small hybrid:bge-small"
-SETTING="per_question"
+BASE_RETRIEVERS="tfidf bm25 dense:bge-small hybrid:bge-small"
+RERANKERS="minilm bge-m3"
+# retrievers used in the validation QA runs
+RETRIEVERS="bm25 dense:bge-small hybrid:bge-small hybrid:bge-small+minilm hybrid:bge-small+bge-m3"
+SETTING="full"
 
 VENV=/workspace/venv
 export HF_HOME=/workspace/huggingface  # where the models are downloaded
@@ -34,6 +39,9 @@ retrieve() {
     if [[ "$2" == *+* ]]; then
         retrieve "$1" "${2%+*}"
         python scripts/rerank.py --run "$(run_name "$1" "${2%+*}")" --reranker "${2##*+}"
+    elif [ "$SETTING" = "full" ]; then
+        # both splits at once, so the big index is built only one time
+        python scripts/eval_retrieval.py --split val_dev500 test --setting full --retriever "$2"
     else
         python scripts/eval_retrieval.py --split "$1" --setting "$SETTING" --retriever "$2"
     fi
@@ -63,6 +71,18 @@ check() {
         --mode closed_book oracle rag --retrieval "$(run_name val_dev500 bm25)" --k 3 --out-dir data/qa_check
 }
 
+retrieval() {
+    for split in val_dev500 test; do
+        for retriever in $BASE_RETRIEVERS; do
+            retrieve "$split" "$retriever"
+            for reranker in $RERANKERS; do
+                retrieve "$split" "$retriever+$reranker"
+            done
+        done
+    done
+    echo "Retrieval finished"
+}
+
 val() {
     names=""
     for retriever in ${*:-$RETRIEVERS}; do
@@ -82,10 +102,14 @@ run_test() {
         echo "Usage: bash scripts/runpod.sh test <retriever> <k>"
         exit 1
     fi
-    retrieve test "$1"
+    names=""
+    for retriever in $1; do
+        retrieve test "$retriever"
+        names="$names $(run_name test "$retriever")"
+    done
     for model in $MODELS; do
         python scripts/run_qa.py --backend vllm --model "$model" --split test \
-            --mode closed_book oracle rag --retrieval "$(run_name test "$1")" --k "$2" || echo "FAILED: $model"
+            --mode closed_book oracle rag --retrieval $names --k $2 || echo "FAILED: $model"
     done
     echo "Test finished"
 }
@@ -97,8 +121,9 @@ fi
 case "$1" in
     setup) setup ;;
     check) check ;;
+    retrieval) retrieval ;;
     val)   shift; val "$@" ;;
     test)  run_test "$2" "$3" ;;
     pack)  tar -czf qa_results.tar.gz results/qa results/retrieval && echo "Created qa_results.tar.gz" ;;
-    *)     echo "Usage: bash scripts/runpod.sh {setup|check|val|test|pack}"; exit 1 ;;
+    *)     echo "Usage: bash scripts/runpod.sh {setup|check|retrieval|val|test|pack}"; exit 1 ;;
 esac
