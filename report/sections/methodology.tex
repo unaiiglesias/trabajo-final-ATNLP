@@ -1,3 +1,44 @@
 \section{Methodology}
 
-\todo{data and splits, retrieval, generation, evaluation}
+\subsection{Data}
+
+We use the raw files of TriviaQA, Wikipedia domain.
+Following the assignment, the validation split is formed by the first 7,900 questions of the training file, and the test split is the verified development set (297 questions), in which people checked that the evidence documents support the answer.
+To keep the cost of the experiments low, all the decisions are taken on the first 500 validation questions (val-500).
+
+Each question comes with a few Wikipedia evidence documents.
+We split every document into passages of 100 words with an overlap of 20 words, and add the title of the article at the beginning of each passage.
+
+\subsection{Retrieval}
+
+Our main setting searches the whole corpus: the 74,021 Wikipedia articles of TriviaQA, that is, 2,334,847 passages.
+The system does not know which articles belong to a question, as in a real open-domain task.
+We also report, for comparison, an easier \emph{per-question} setting that only searches the evidence documents of each question.
+
+We compare four retrievers:
+TF-IDF;
+BM25 \citep{robertson-zaragoza-2009-bm25}, with stemming;
+a dense retriever that uses the cosine similarity between the embeddings \citep{reimers-gurevych-2019-sbert} of the \texttt{bge-small-en-v1.5} model \citep{xiao-etal-2023-bge};
+and a hybrid that merges BM25 and the dense retriever with Reciprocal Rank Fusion \citep{cormack-etal-2009-rrf}.
+
+As an extension, a cross-encoder reranker \citep{nogueira-cho-2019-rerank} reads the question together with each of the top 50 passages and sorts them again, and only the first $k$ are kept.
+We try a small model (\texttt{ms-marco-MiniLM-L6-v2}) and a larger one (\texttt{bge-reranker-v2-m3}).
+
+\subsection{Generation}
+
+We use three small instruction-tuned models: Qwen3.5-2B, Qwen3.5-4B and gemma-4-E2B-it.
+The prompt asks for a short answer and contains the $k$ passages, with $k \in \{1, 3, 5, 10\}$, followed by the question.
+Decoding is greedy, with at most 32 new tokens, and we do not use the thinking mode.
+
+Every model is also evaluated with two baselines that use the same prompt format.
+In \emph{closed-book} there is no context.
+In \emph{oracle}, the context contains up to $k$ passages of the evidence documents of the question that include the answer, which approximates a perfect retriever. These passages are sorted by their BM25 score, and the context is empty for the questions where no passage includes the answer (1 in test and 12 in val-500).
+
+\subsection{Evaluation}
+
+The answers are scored with Exact Match (EM) and F1 using the official TriviaQA script.
+To evaluate the retrievers we use Recall@$k$: the percentage of questions for which at least one of the top $k$ passages contains the answer or one of its aliases, after the normalization of the official script.
+This is only an approximation, because a passage can contain the alias by chance without supporting the answer, which is more likely when the corpus is large.
+
+The retriever and $k$ of our main system are the pair with the best EM on val-500, averaged over the three models.
+The test split is not used for any decision.
