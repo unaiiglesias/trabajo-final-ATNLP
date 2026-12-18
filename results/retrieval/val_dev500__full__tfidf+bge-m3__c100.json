@@ -1,0 +1,18 @@
+{
+  "run": "val_dev500__full__tfidf+bge-m3__c100",
+  "split": "val_dev500",
+  "setting": "full",
+  "retriever": "tfidf+bge-m3",
+  "chunk_size": 100,
+  "overlap": 20,
+  "questions": 500,
+  "seconds": 96.0,
+  "recall": {
+    "R@1": 73.8,
+    "R@5": 84.8,
+    "R@10": 86.4,
+    "R@20": 89.0,
+    "R@50": 89.4
+  },
+  "rerank_ms_per_question": 192.0
+}

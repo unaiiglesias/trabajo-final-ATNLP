@@ -1,0 +1,501 @@
+id,question,gold,prediction,raw_output,em,f1,context_has_answer
+tc_3,Where in England was Dame Judi Dench born?,York,Heworth,Heworth,0,0.0,1
+tc_8,From which country did Angola achieve independence in 1975?,Portugal,Portugal,Portugal,1,1.0,0
+tc_9,Which city does David Soul come from?,Chicago,Mexico City,Mexico City,0,0.5,1
+tc_10,Who won Super Bowl XX?,Chicago Bears,Chicago Bears,Chicago Bears,1,1.0,1
+tc_11,Which was the first European country to abolish capital punishment?,Norway,France,France,0,0.0,0
+tc_15,In which country did he widespread use of ISDN begin in 1988?,Japan,France,France,0,0.0,0
+tc_16,What is Bruce Willis' real first name?,Walter,Bruce,Bruce,0,0.0,0
+tc_17,Which William wrote the novel Lord Of The Flies?,Golding,William Golding,William Golding,0,0.6667,1
+tc_21,How is Joan Molinsky better known?,Joan Rivers,Joan Rivers,Joan Rivers,1,1.0,1
+tc_22,In which branch of the arts is Patricia Neary famous?,Ballet,Ballet,Ballet,1,1.0,1
+tc_23,Which country is Europe's largest silk producer?,Italy,None,None,0,0.0,1
+tc_24,The VS-300 was a type of what?,Helicopter,Helicopter,Helicopter,1,1.0,1
+tc_25,At which university did Joseph Goebbels become a doctor of philosophy?,Heidelberg,University of Heidelberg,University of Heidelberg,0,0.5,1
+tc_26,Which prince is Queen Elizabeth II's youngest son?,Edward,William,William,0,0.0,0
+tc_27,When did the founder of Jehovah's Witnesses say the world would end?,1914,1914,1914,1,1.0,1
+tc_30,Who was the only Spice Girl not to have a middle name?,Posh Spice,Mel B,Mel B,0,0.0,1
+tc_31,What are the international registration letters of a vehicle from Algeria?,DZ,None,None,0,0.0,0
+tc_32,How did Jock die in Dallas?,Helicopter accident,He died of a heart attack,He died of a heart attack.,0,0.0,0
+tc_38,Who wrote the novel Evening Class?,Maeve Binchy,Maeve Binchy,Maeve Binchy,1,1.0,1
+tc_39,Which country does the airline Air Pacific come from?,Fiji,Fiji,Fiji,1,1.0,1
+tc_41,In which branch of the arts does Allegra Kent work?,Ballet,Ballet,Ballet,1,1.0,1
+tc_43,"Who had a 70s No 1 hit with Billy, Don't Be A Hero?",Bo Donaldson & The Heywoods,Bo Donaldson and The Heywoods,Bo Donaldson and The Heywoods,1,1.0,1
+tc_45,Who directed the movie La Dolce Vita?,Federico Fellini,Federico Fellini,Federico Fellini,1,1.0,1
+tc_46,Which country does the airline LACSA come from?,Costa Rica,Costa Rica,Costa Rica,1,1.0,1
+tc_47,Who directed 2001: A Space Odyssey?,Stanley Kubrick,Stanley Kubrick,Stanley Kubrick,1,1.0,1
+tc_48,Which is the largest of the Japanese Volcano Islands?,Iwo Jima,Iwo Jima,Iwo Jima,1,1.0,1
+tc_50,Ezzard Charles was a world champion in which sport?,Boxing,Boxing,Boxing,1,1.0,1
+tc_52,Who was the first woman to make a solo flight across the Atlantic?,Amelia Earhart,None,None,0,0.0,0
+tc_53,Which port lies between Puget Sound and Lake Washington?,Seattle,Seattle,Seattle,1,1.0,0
+tc_55,Who became US Vice President when Spiro Agnew resigned?,Gerald Ford,Richard Nixon,Richard Nixon,0,0.5,0
+tc_58,Which George invented the Kodak roll-film camera?,Eastman,George Eastman,George Eastman,0,0.6667,1
+tc_60,Which series had the characters Felix Unger and Oscar Madison?,The Odd Couple,Television series,Television series,0,0.0,1
+tc_61,Who along with Philips developed the CD in the late 70s?,Sony,Sony,Sony,1,1.0,1
+tc_63,Where is the multinational Nestle based?,Switzerland,Switzerland,Switzerland,1,1.0,1
+tc_66,19969 was the Chinese year of which creature?,Rat,Dragon,Dragon,0,0.0,0
+tc_67,In the 90s how many points have been awarded for finishing second in a Grand Prix?,6,6,6,1,1.0,1
+tc_68,Stapleton international airport is in which US state?,Colorado,Colorado,Colorado,1,1.0,1
+tc_70,What was Kevin Kline's first movie?,Sophie's Choice,The Godfather,The Godfather,0,0.0,0
+tc_77,What day of the week was the Wall Street Crash?,Thursday,Monday,Monday,0,0.0,0
+tc_78,The US signed a treaty with which country to allow the construction of the Panama Canal?,Columbia,Panama,Panama,0,0.0,0
+tc_80,What was Prince's last No 1 of the 80s?,Batdance,Purple Rain,Purple Rain,0,0.0,0
+tc_81,Man In The Mirror first featured on which Michel Jackson album?,Bad,Bad,Bad,1,1.0,1
+tc_82,Where was the first battle with US involvement in the Korean War?,Suwon,Osan,Osan,0,0.0,0
+tc_84,On which Caribbean island did Princess Diana spend he first Christmas after her divorce was announced?,Barbuda,Cuba,Cuba,0,0.0,0
+tc_85,In which decade was Arnold Schwarzenegger born?,1950s,1950s,1950s,1,1.0,0
+tc_86,Which musical featured the song Thank Heaven for Little Girls?,Gigi,Gigi,Gigi,1,1.0,1
+tc_87,The Queen Elizabeth liner was destroyed by fire in the 70s in which harbour?,Hong Kong,Hong Kong,Hong Kong,1,1.0,1
+tc_88,What breed of dog did Columbo own?,Basset hound,None,None,0,0.0,0
+tc_97,Phil Collins appeared in which Spielberg film with Robin Williams?,Hook,Hook,Hook,1,1.0,1
+tc_98,1998 was the Chinese year of which creature?,Tiger,Tiger,Tiger,1,1.0,1
+tc_99,Which country does musician Alfred Brendel come from?,Austria,Germany,Germany,0,0.0,0
+tc_100,Theodore Francis international airport is in which US state?,Rhode Island,Texas,Texas,0,0.0,0
+tc_101,In which soap did Demi Moore find fame?,General Hospital,General Hospital,General Hospital,1,1.0,1
+tc_102,"To the nearest million, what is the population of London, England?",7 million,8 million,8 million,0,0.5,0
+tc_103,What did Clarice Cliff create?,Pottery,"Sifters, bowls, vases, and 'fancies","Sifters, bowls, vases, and 'fancies'",0,0.25,1
+tc_104,Which James Bond film features a song by Louis Armstrong?,On Her Majesty's Secret Service,On Her Majesty's Secret Service,On Her Majesty's Secret Service,1,1.0,1
+tc_107,In what year were US ground troops first dispatched to Vietnam?,1965,1965,1965,1,1.0,1
+tc_108,In 1999 Anna Kournikova signed a lucrative contract to model what?,Bras,Modeling,Modeling,0,0.0,0
+tc_109,Which member of the Monkees came from Washington DC?,Peter Tork,Dolenz,Dolenz,0,0.0,0
+tc_112,Who had the noels Spy Hook and Spy Line published in the 80s?,Len Deighton,Len Deighton,Len Deighton,1,1.0,1
+tc_114,In which country was Ursula Andrews born?,Switzerland,Switzerland,Switzerland,1,1.0,1
+tc_115,What was CBS TV news broadcaster Walter Cronkite's stock closing phrase?,And that's the way it is,And that's the way it is,"""And that's the way it is""",1,1.0,1
+tc_117,Who had a 70s No 1 hit with Let Your Love Flow?,Bellamy Brothers,The Bellamy Brothers,The Bellamy Brothers,1,1.0,1
+tc_120,Which state renewed Mike Tyson's boxing license in 1998?,Nevada,Nevada,Nevada,1,1.0,1
+tc_123,Neil Armstrong was a pilot in which war?,Korean,Korean War,Korean War,0,0.6667,1
+tc_125,Nickelodeon was founded in 1979 by which company?,Warner Amex,Warner Cable,Warner Cable,0,0.5,0
+tc_126,Which element along with polonium did the Curies discover?,Radium,Uranium,Uranium,0,0.0,1
+tc_127,In The Banana Splits what sort of animal was Snorky?,Elephant,Elephant,Elephant,1,1.0,1
+tc_128,Who had an 80s No 1 hit with Can't Fight This Feeling?,REO Speedwagon,REO Speedwagon,REO Speedwagon,1,1.0,1
+tc_130,Which parallel was the truce line in the Korean War?,38th Parallel,38th,38th,0,0.6667,1
+tc_131,On a computer keyboard which letter is between A and D?,S,E,E,0,0.0,1
+tc_134,What was Hitchcock's first sound movie?,Blackmail,The 39 Steps,The 39 Steps,0,0.0,0
+tc_135,Which newspaper did Jackie Kennedy work for just before her marriage?,Washington Times Herald,The New York Times,The New York Times,0,0.3333,0
+tc_136,What are the international registration letters of a vehicle from Turkey?,TR,TR,TR,1,1.0,1
+tc_138,Who wrote The Turn Of The Screw in the 19th century and The Ambassadors in the 20th?,Henry James,Henry James,Henry James,1,1.0,0
+tc_139,Which American nuclear submarine was the first to sail across the North Pole under the ice cap?,Nautilus,USS Nautilus,USS Nautilus,0,0.6667,1
+tc_140,What was John Glenn/'s first spacecraft called?,Friendship 7,Friendship 7,Friendship 7,1,1.0,1
+tc_141,Which branch of medicine is concerned with disorders of the blood?,Haematology,Hematology,Hematology,1,1.0,0
+tc_145,Where was The Iron Triangle?,Vietnam,Between the Saigon River and the Tinh River in Bình Dương Province,Between the Saigon River and the Tinh River in Bình Dương Province,0,0.0,1
+tc_146,What is the correct name of laughing gas?,Nitrous oxide,Nitrous oxide,Nitrous oxide,1,1.0,1
+tc_150,What is the distance between bases on a little league baseball field?,60 feet,60 feet,60 feet,1,1.0,1
+tc_154,How many home runs did baseball great Ty Cobb hit in the three world series in which he played?,None,0,0,0,0.0,0
+tc_186,"""What breakfast food gets its name from the German word for """"stirrup""""?""",The Bagel,Stirrup,Stirrup,0,0.0,1
+tc_196,What American city produces most of the egg rolls sold in grocery stores in the United States?,Houston Texas,None,None,0,0.0,0
+tc_205,Which 100-mile long waterway links the Mediterranean and the Red Sea?,Suez Canal,Canal of Darius,Canal of Darius,0,0.4,0
+tc_206,In which country is the Aswan Dam?,Egypt,Egypt,Egypt,1,1.0,1
+tc_207,Where did Idi Amin rule from 1971-1979?,Uganda,Uganda,Uganda,1,1.0,1
+tc_209,Which country has the rand as its currency?,South Africa,South Africa,South Africa,1,1.0,1
+tc_210,What is the former name of the People's Republic of Venin?,Dohomey,Dahomey,Dahomey,1,1.0,1
+tc_211,In which country are Tangier and Casablanca?,Morocco,Morocco,Morocco,1,1.0,1
+tc_212,Who was the Egyptian president who was assassinated in 1981?,Sadat,Muhammad Anwar el-Sadat,Muhammad Anwar el-Sadat,0,0.4,1
+tc_215,Which country was called Upper Volta until 1984?,Burkina Faso,Upper Volta,Upper Volta,0,0.0,1
+tc_218,Who was the Egyptian king whose tomb an treasures were discovered in the Valley of the Kings in 1922?,Tutankhamen,Tutankhamun,Tutankhamun,1,1.0,1
+tc_221,What are the two main arms of the River Nile called?,Blue Nile and White Nile,Blue Nile and White Nile,Blue Nile and White Nile,1,1.0,0
+tc_223,In which country did King Hassan II ascend the throne in 1961?,Morocco,Morocco,Morocco,1,1.0,1
+tc_224,Which British general was killed at Khartoum in 1885?,Gordon,Charles George Gordon,Charles George Gordon,0,0.5,1
+tc_225,On the border of which two countries is Victoria Falls?,Zambia and Zimbabwe,Zambia and Zimbabwe,Zambia and Zimbabwe,1,1.0,1
+tc_227,What is the name of the volcanic valley that runs from the Sinai peninsula to central Mozambique?,Great Rift Valley,Great Rift Valley,Great Rift Valley,1,1.0,1
+tc_228,Which actor won an Academy Award for his performance in The African Queen?,Humphrey Bogart,Humphrey Bogart,Humphrey Bogart,1,1.0,1
+tc_229,"Who wrote the novel Cry, the Beloved Country about South Africa?",Alan Paton,Alan Paton,Alan Paton,1,1.0,1
+tc_230,What is the capital of Kenya?,Nairobi,Nairobi,Nairobi,1,1.0,0
+tc_231,From which European country did Angola achieve independence in 1975?,Portugal,Portugal,Portugal,1,1.0,0
+tc_232,Which country mainly makes up the Horn of Africa?,Somalia,Ethiopia,Ethiopia,0,0.0,0
+tc_235,What is the capital of Sierra Leone?,Freetown,Freetown,Freetown,1,1.0,1
+tc_236,Which country is the island of Zanzibar part of?,Tanzania,Tanzania,Tanzania,1,1.0,1
+tc_237,What is Africa's largest country?,Sudan,Algeria,Algeria,0,0.0,0
+tc_238,"Which African country is bordered by Benin, Ghana, Ivory Coast, Niger, and Mali?",Burkino Faso,Togo,Togo,0,0.0,1
+tc_239,Who was the woman sentenced to six years in jail after the murder of Stompei Seipi?,Winnie Mandela,Winnie Mandela,Winnie Mandela,1,1.0,1
+tc_240,In which country are the towns of Gweru and Kwekwe?,Zimbabwe,Zimbabwe,Zimbabwe,1,1.0,1
+tc_242,Who was the founder of the Back to Africa movement who largely inspired Rastafarianism?,Marcus Garvey,Marcus Garvey,Marcus Garvey,1,1.0,1
+tc_243,Which African country is sandwiched between Ghana and Benin?,Togo,Togo,Togo,1,1.0,0
+tc_244,The Zambesi and which other river define the borders of Matabeleland?,Limpopo,Nyasaland,Nyasaland,0,0.0,0
+tc_246,In which mountains are Camp David?,Appalachian,Appalachian Mountains,Appalachian Mountains,0,0.6667,1
+tc_248,Who sang the title song for the Bond film A View To A Kill?,Duran Duran,Duran Duran,Duran Duran,1,1.0,1
+tc_249,In which country did General Jaruzelski impose marital law in 1981?,Poland,Poland,Poland,1,1.0,1
+tc_252,Who won the Oscar for directing It Happened One Night?,Frank Capra,Frank Capra,Frank Capra,1,1.0,0
+tc_256,Hellenikon international airport is in which country?,Greece,Greece,Greece,1,1.0,0
+tc_257,Who had a 60s No 1 with Lightnin' Strikes?,Lou Christie,Lou Christie,Lou Christie,1,1.0,1
+tc_258,In which year was CNN founded?,1980,1980,1980,1,1.0,1
+tc_260,Which famous brother of Talia Shire does not share her last name?,Francis Ford Coppola,Francis Ford Coppola,Francis Ford Coppola,1,1.0,1
+tc_262,In basketball where do the Celtics come from?,Boston,Boston,Boston,1,1.0,0
+tc_264,Which Disney film had the theme tune A Whole New World?,Aladdin,Aladdin,Aladdin,1,1.0,1
+tc_266,Florence Ballard was a member of which girl group?,Supremes,Supremes,Supremes,1,1.0,1
+tc_268,"Who was born first, Susan Sarandon or Glenn Close?",Susan Sarandon,Susan Sarandon,Susan Sarandon,1,1.0,1
+tc_269,Who wrote the novel The Go Between?,L. P. Hartley,Milton H. Merlin,Milton H. Merlin,0,0.0,0
+tc_270,In which musical do the sweeps sing Chim Chim Cheree?,Mary Poppins,Bert,Bert,0,0.5,0
+tc_271,Who had a big 60s No 1 with Tossin' and Turnin'?,Bobby Lewis,The Supremes,The Supremes,0,0.0,0
+tc_272,Sam Phillips was owner of which legendary recording studio?,Sun,Sun Records,Sun Records,0,0.6667,1
+tc_273,Which actor played Maxwell Smart?,Don Adams,Christopher Sergel,Christopher Sergel,0,0.0,0
+tc_274,On a computer keyboard which letter on the same line is between C and B?,V,A,A,0,0.0,0
+tc_277,In which decade did golfer Gary Player last win the British Open?,70s,1970s,1970s,1,1.0,0
+tc_278,Sarah FitzGerald has been a 90s world champion in which sport?,Squash,Squash,Squash,1,1.0,1
+tc_279,Where was the peace treaty signed that brought World War I to an end?,Versailles,Lausanne,Lausanne,0,0.0,1
+tc_285,Which company was responsible for the oil spill in Alaska in 1989?,Exxon,Exxon,Exxon,1,1.0,1
+tc_290,In which decade of the 20th century was Dan Aykroyd born?,50s,1950s,1950s,1,1.0,0
+tc_292,Which leader did Hitler meet in the Brenner Pass in WWII?,Mussolini,Adolf Hitler,Adolf Hitler,0,0.0,0
+tc_294,Which company first manufactured the electric toothbrush?,Squibb,Switzerland,Switzerland,0,0.0,0
+tc_296,Which actor bought the island of Tetiaroa?,Marlon Brando,Marlon Brando,Marlon Brando,1,1.0,1
+tc_297,"Between 1952 and 1954 did the number of TV stations in the USA double, triple or quadruple?",Triple,Quadruple,Quadruple,0,0.0,1
+tc_299,What was Wham!'s first No 1?,Wake Me Up Before You Go Go,Fantastic,Fantastic,0,0.0,0
+tc_300,Which musical featured the song You'll Never Walk Alone?,Carousel,Carousel,Carousel,1,1.0,1
+tc_301,In which year was Bloody Sunday in Londonderry?,1972,1972,1972,1,1.0,1
+tc_302,The first untethered space walk took place from which space craft?,Challenger,Space Shuttle,Space Shuttle,0,0.0,1
+tc_305,Richard Nixon was Vice President to which US state?,Dwight Eisenhower,California,California,0,0.0,0
+tc_306,Luxor international airport is in which country?,Egypt,Egypt,Egypt,1,1.0,1
+tc_307,Which country did Albert Einstein move to as the Nazis rose to power?,America,United States,United States,1,1.0,1
+tc_308,In the 90s how many points have been awarded for finishing first in a Grand Prix?,10,10,10,1,1.0,1
+tc_309,Which lawyer made Raymond Burr famous?,Perry Mason,Perry Mason,Perry Mason,1,1.0,1
+tc_310,Which broadcasting company did Edward J Noble found?,ABC,American Broadcasting Company,American Broadcasting Company,0,0.4,0
+tc_313,In which decade did the Jackson 5 sign to Motown?,1960s,1960s,1960s,1,1.0,0
+tc_314,How many vice presidents did Franklin D Roosevelt have?,Three,0,0,0,0.0,1
+tc_315,In which state is Harrah's Auto Collection situated?,Nevada,California,California,0,0.0,0
+tc_317,What was the name of Gene Autry's horse?,Champion,Champion,Champion,1,1.0,1
+tc_318,Which city has a sports team of Steelers and team of Pirates?,Pittsburgh,Pittsburgh,Pittsburgh,1,1.0,1
+tc_319,"What did Fort Dearborn, Indian Territory change its name to?","Chicago, Illinois",Fort Dearborn,Fort Dearborn,0,0.0,1
+tc_320,Bill Berry retired through ill health as a drummer in which band?,REM,R.E.M,R.E.M.,1,1.0,1
+tc_321,Leslie Nielsen trained in which of the armed services in WWII?,Royal Canadian,Royal Canadian Air Force,Royal Canadian Air Force,0,0.6667,1
+tc_324,Which musical featured the song I Feel Pretty?,West Side Story,West Side Story,West Side Story,1,1.0,1
+tc_327,Who produced the first Jetliner in 1957?,Boeing,None,None,0,0.0,1
+tc_329,In which country is the deepwater port of Trondheim?,Norway,Norway,Norway,1,1.0,1
+tc_330,In which state is Camp David?,Maryland,Maryland,Maryland,1,1.0,1
+tc_331,What was the Statue of Liberty originally called?,Liberty Enlightening the World,Bedloe's Island,Bedloe's Island,0,0.0,1
+tc_332,Who sang the Bond theme form From Russia With Love?,Matt Monro,Leslie Bricusse and Anthony Newley,Leslie Bricusse and Anthony Newley,0,0.0,0
+tc_333,Which company was responsible for the oil spill in New York harbor in 1990?,Exxon,Exxon Valdez,Exxon Valdez,0,0.6667,1
+tc_334,In which country was Arnold Schwarzenegger born?,Austria,Austria,Austria,1,1.0,1
+tc_335,Who had an 80s No 1 with Don't You Want Me?,Human League,The Human League,The Human League,1,1.0,1
+tc_336,Which star of Hannah And Her Sisters has a child called Free?,Barbara Hershey,Mia Farrow,Mia Farrow,0,0.0,1
+tc_337,Who had 70s hits with Have You Seen Her and Oh Girl?,Chi-Lites,The Chi-Lites,The Chi-Lites,1,1.0,1
+tc_339,"""What was the name of the """"girl with kaleidoscope eyes"""" in a Beatles song?""",Lucy,Lena,Lena,0,0.0,0
+tc_340,Will Rogers airport was built in which US state?,Oklahoma,Oklahoma,Oklahoma,1,1.0,1
+tc_351,"""What couple live next door to Dagwood and Blondie Bumstead in """"Blondie""""?""",Herb and Tootsie Woodley,Herb and Tootsie Woodley,Herb and Tootsie Woodley,1,1.0,1
+tc_354,Who was the Lone Ranger's great grand-nephew?,The Green Hornet,Dan Reid,Dan Reid,0,0.5,1
+tc_355,"""Psychologist William Moulton Marston, inventor of the polygraph, or lie detector, also created a famous comic book heroine,. Who was she?""""""",Wonder Woman,Wonder Woman,Wonder Woman,1,1.0,1
+tc_357,"""""""Last night I dreamt I went to Manderley again,"""" was the first line of what Daphne du Maurier novel?""",Rebecca,Jamaica Inn,Jamaica Inn,0,0.0,1
+tc_358,"""What is the actual title of Leonardo da Vinci's """"Mona Lisa""""?""",La Gioconda,Mona Lisa,Mona Lisa,0,0.0,0
+tc_360,"In Henry Wadsworth Longfellow's famous poem, Hiawatha, what was the name of Hiawatha's wife?",Minnehaha,Minnehaha,Minnehaha,1,1.0,1
+tc_365,"How many husbands did the Wife of Bath have, as reported in Chaucer's Canterbury Tales?",Five,Three,Three,0,0.0,0
+tc_368,What was the name of the she-ape that rescued the infant Tarzan and raised him to be Lord of the Apes?,Kala,Kala,Kala,1,1.0,1
+tc_370,What was the title of Mac West's 1959 autobiography?,Goodness Had Nothing to Do With It,Goodness Had Nothing To Do With It,Goodness Had Nothing To Do With It,1,1.0,1
+tc_384,What is the native country of Agatha Chrisitie's detective Hercule Poirot?,Belgium,Belgium,Belgium,1,1.0,1
+tc_385,What was the hometown of Sgt. Snorkel in Beetle Bailey?,"Pork Corners, Kansas",Camp Swampy,Camp Swampy,0,0.0,0
+tc_386,"In the Robin Hood stories, what was the real name of Little John?",John Little,John Little,John Little,1,1.0,1
+tc_388,The Last Of The Really Great Whangdoodles and Mandy are children's books written by what well-known Oscar-winning actress?,Julie Andrews,Dame Julie Andrews,Dame Julie Andrews,1,1.0,1
+tc_389,By what pseudonym is writer Frederick Dannay Manfred Bennington Lee better known?,Ellery Queen,Ellery Queen,Ellery Queen,1,1.0,1
+tc_400,What was art-world guru Andy Warhol's name at birth?,Andrew Warhola,Andy Warhol,Andy Warhol,1,1.0,1
+tc_402,"What was the maiden name of Blondie Bumstead, the comic-strip wife of hapless Dagwood Bumstead?",Boopadoop,Blondie Boopadoop,Blondie Boopadoop,0,0.6667,1
+tc_404,What famous comic strip character was inspired by the 1936 Henry Fonda film Trail of the Lonesome Pine?,Al Capp's Li'l Abner,Li'l Abner,Li'l Abner,0,0.6667,0
+tc_405,What was the original name of the orphan created in 1924 by cartoonist Harold Gray in the comic strip we know as Little Orphan Annie?,Otto,Little Orphan Otto,Little Orphan Otto,0,0.5,1
+tc_412,What was the name of Elizabeth Barrett Browning's pet golden cocker spaniel ?,Flush,Cocker Spaniel,Cocker Spaniel,0,0.0,0
+tc_417,The title of what poetic drama by Robert Browning was used to name a Kentucky town?,Pippa Passes,The Pilgrim's Progress,The Pilgrim's Progress,0,0.0,0
+tc_434,How much time did Jonah spend in the belly of the whale?,Three days and three nights,Three days and three nights,Three days and three nights,1,1.0,1
+tc_442,"How tall was Goliath, the Philistine giant slain by David with a stone hurled from a sling?","Six cubits and a span,",1800 cubits,1800 cubits,0,0.3333,0
+tc_462,In what language was the New Testament originally written?,In Greek,Aramaic and Koine Greek,Aramaic and Koine Greek,0,0.3333,1
+tc_474,Who were the parents of King Solomon?,David and Bathsheba,David and Bathsheba,David and Bathsheba,1,1.0,0
+tc_476,What is the name of Dr. Seuss's egg-hatching elephant?,Horton,Horton,Horton,1,1.0,1
+tc_481,"To whom did Herman Melville dedicate his novel, Moby Dick?",Nathanial Hawthorne,Nathaniel Hawthorne,Nathaniel Hawthorne,1,1.0,1
+tc_483,"""Under what assumed name did Oscar Wilde live out the last three years of his life, in """"France?""",Sebastian Melmoth,Sebastian Melmoth,Sebastian Melmoth,1,1.0,1
+tc_484,What was Scarlett O'Hara's real first name?,Katie,Annie Fitzgerald Stephens,Annie Fitzgerald Stephens,0,0.0,0
+tc_489,"""What one word was intentionally left out of the movie version of Mario Puzo's novel, """"The Godfather"""". even though this word was the working title of the book?""",Mafia,The Godfather,The Godfather,0,0.0,1
+tc_491,"In the comic strips, what was the name of Mandrake the Magician's giant partner?",Lothar,Lothar,Lothar,1,1.0,1
+tc_493,What was the name of the pig leader in George Orwell's Animal Farm?,Napoleon,Napoleon,Napoleon,1,1.0,1
+tc_494,Tess Trueheart is the wife of what comic strip character?,Dick Tracy,Dick Tracy,Dick Tracy,1,1.0,1
+tc_495,"In the Little Orphan Annie comic strip, what was the name of Daddy Warbucks's Giant bodyguard who wore a turban?",Punjab,Punjab,Punjab,1,1.0,1
+tc_504,Who was British Prime Minister when World War II broke out?,Neville Chamberlain,Neville Chamberlain,Neville Chamberlain,1,1.0,0
+tc_505,How was Oflag IVC prison camp better known?,Colditz,Oflag IV-C,Oflag IV-C,0,0.0,1
+tc_506,Who succeeded Theodore Roosevelt as President?,William Howard Taft,Woodrow Wilson,Woodrow Wilson,0,0.0,0
+tc_507,To whom did the Bee Gees pay tribute in Tapestry Revisited?,Carole King,Carole King,Carole King,1,1.0,1
+tc_508,"Who was born first, James Caan or Michael Douglas?",James Caan,James Caan,James Caan,1,1.0,1
+tc_512,In which country is the deepwater ort of Brindisi?,Italy,Italy,Italy,1,1.0,1
+tc_514,The word anchorman was credited by Sig Michelson about which CBS News Legend?,Walter Cronkite,Ned Calmer,Ned Calmer,0,0.0,0
+tc_521,Who wrote The Picture Of Dorian Gray?,Oscar Wilde,Oscar Wilde,Oscar Wilde,1,1.0,0
+tc_522,Who sang the title song for the Bond film You Only Live Twice?,Nancy Sinatra,Nancy Sinatra,Nancy Sinatra,1,1.0,1
+tc_523,Who had a big 90s No 1 with This Is How We Do It?,Montell Jordan,Montell Jordan,Montell Jordan,1,1.0,1
+tc_524,"Which national park, famous for aboriginal rock paintings, is near Darwin?",Kakadu National Park,Kakadu National Park,Kakadu National Park,1,1.0,1
+tc_526,In TV's All In The Family what was Mike and Gloria's son called?,Joey,Joey Stivic,Joey Stivic,0,0.6667,1
+tc_527,"Who sang with Crosby, Stills and Young?",Graham Nash,Neil Young,Neil Young,0,0.0,1
+tc_528,In which John Logie Baird invent television?,1920s,1897,1897,0,0.0,1
+tc_531,Who sang the title song for the Bond film License To Kill?,Gladys Knight,Patti LaBelle,Patti LaBelle,0,0.0,1
+tc_534,Black or White came from which Michael Jackson album?,Dangerous,Dangerous,Dangerous,1,1.0,1
+tc_535,"On a computer keyboard, which letter is between G ad J?",H,H,H,1,1.0,0
+tc_536,In which town or city was General Motors founded?,"Flint, Michigan",Detroit,Detroit,0,0.0,0
+tc_545,In which country was the Russian Revolutionary Leon Trotsky murdered?,Mexico,Soviet Union,Soviet Union,0,0.5,0
+tc_546,Which duo had a 60s No 1 with A World Without Love?,Peter & Gordon,Peter and Gordon,Peter and Gordon,1,1.0,1
+tc_547,In which US state was Tennessee Williams born?,Mississippi,"Columbus, Mississippi","Columbus, Mississippi",0,0.6667,1
+tc_550,Who was Israeli Prime Minister from 1969 to 1974?,Golda Meir,Golda Meir,Golda Meir,1,1.0,1
+tc_553,Bob Gaudio and Nick Massi sang with which group?,The Four Seasons,The Four Seasons,The Four Seasons,1,1.0,1
+tc_555,In which country was Angelica Huston born?,Ireland,California,California,0,0.0,1
+tc_560,What were the first two names of 'Cannonball' Adderley?,Julian Edwin,Cannonball Adderley,Cannonball Adderley,0,0.0,0
+tc_562,Carrasco international airport is in which country?,Uruguay,Uruguay,Uruguay,1,1.0,1
+tc_567,What was the profession of New Yorker Garry Winogrand?,Photographer,Leather worker,Leather worker,0,0.0,1
+tc_569,Amelia Earhart was born in which state?,Kansas,Kansas,Kansas,1,1.0,1
+tc_570,Who was Theodore Roosevelt's Vice President between 1901 and 1905?,No one,William Howard Taft,William Howard Taft,0,0.0,0
+tc_571,What was Phil Collins' last UK No 1 of the 80s?,Another Day in Paradise,1980,1980,0,0.0,0
+tc_572,What was Al Pacino's first movie?,Me Natalie,The Godfather,The Godfather,0,0.0,0
+tc_574,In which year did Alcock and Brown make their Atlantic crossing?,1919,1919,1919,1,1.0,0
+tc_576,Which singer wrote the musical Someone Like You?,Petula Clark,Petula Clark,Petula Clark,1,1.0,1
+tc_578,With which instrument was Charlie Christian associated?,Guitar,Guitar,Guitar,1,1.0,1
+tc_579,In which country is the Howrah bridge?,India,India,India,1,1.0,0
+tc_581,What are the international registration letters of a vehicle from Brunei?,BRU,BRN,BRN,0,0.0,0
+tc_582,What was Oliver Hardy's real first name?,Norvell,Oliver Norvell,Oliver Norvell,0,0.6667,1
+tc_584,Benito Juarez international airport is in which country?,Mexico,Mexico,Mexico,1,1.0,1
+tc_589,How old would Rocky Marciano have been had he lived to the end of the 20th century?,76,80,80,0,0.0,0
+tc_591,Who had a 70s No 1 hit with The Night The Lights Went Out In Georgia?,Vicki Lawrence,Vicki Lawrence,Vicki Lawrence,1,1.0,1
+tc_592,Which country does the airline Gronlandsfly come from?,Greenland,Denmark,Denmark,0,0.0,1
+tc_598,"In Greek mythology, who was the goddess of the rainbow?",Iris,Iris,Iris,1,1.0,1
+tc_599,"In ancient Athens, what tree was considered sacred -- with all its fruit belonging to the state, and death the penalty for anyone caught cutting one down?",The olive tree,Olive tree,Olive tree,1,1.0,1
+tc_600,"What legendary fire-breathing female monster had a lion's head, a goat's body and a dragon's tail?",The Chimera,Chimera,Chimera,1,1.0,1
+tc_602,"According to legend, who fired the arrow that hit Achilles in the heel, his only vulnerable spot?",Paris,Paris,Paris,1,1.0,1
+tc_605,"In Greek mythology, who was the queen of the underworld and wife of Hades?",Persephone,Persephone,Persephone,1,1.0,1
+tc_616,"""According to hippy guru Dr. Timothy Leary, what did you do before you """"drop out?""""""","Turn on, tune in",Do your own thing,Do your own thing,0,0.0,0
+tc_617,What is Nelson Mandela's middle name?,Rolihlahla,Rolihlahla,Rolihlahla,1,1.0,1
+tc_618,How old would James Dean have been had he lived to the end of the 20th century?,68,70,70,0,0.0,0
+tc_620,What was Christopher Reeve's first movie?,Gray Lady Down,Superman (1978),Superman (1978),0,0.0,1
+tc_621,The Porcaro Brothers featured in which group?,Toto,Toto,Toto,1,1.0,1
+tc_623,Which city was called Leninakan until 1990?,A: Kumayri,Gyumri,Gyumri,1,1.0,1
+tc_624,What is Iggy Pop's real name?,James Osterberg,Iggy Pop,Iggy Pop,1,1.0,1
+tc_625,What did Franz Kafka do for a day job?,Worked in insurance,Insurance officer,Insurance officer,0,0.4,0
+tc_627,Dorval International airport is in which country?,Canada,Canada,Canada,1,1.0,1
+tc_629,Who wrote the song Momma Told Me Not To Come?,Randy Newman,Randy Newman,Randy Newman,1,1.0,1
+tc_631,Who founded the Organization of Afro American Unity?,Malcolm X,Malcolm X,Malcolm X,1,1.0,1
+tc_632,Which NASA space probe was launched to Venus in 1989?,Magellan,Venus Express,Venus Express,0,0.0,0
+tc_637,Who directed Good Morning Vietnam?,Barry Levinson,Barry Levinson,Barry Levinson,1,1.0,1
+tc_638,What was Bette Davis's real first name?,Ruth,Bette,Bette,0,0.0,0
+tc_639,In which sport did Hollywood star Sonja Henie win Olympic Gold?,Ice Skating,Figure Skating,Figure Skating,0,0.5,0
+tc_643,Who won Super Bowl XXV?,New York Giants,New York Giants,New York Giants,1,1.0,0
+tc_646,Robert Mueller Municipal Airport is in which US state?,Texas,Texas,Texas,1,1.0,1
+tc_647,In what year were women first admitted to Harvard?,1969,1639,1639,0,0.0,1
+tc_648,Who had 70s No 1 hit with Show and Tell?,Al Wilson,Al Wilson,Al Wilson,1,1.0,1
+tc_649,Balice international airport is in which country?,Poland,Poland,Poland,1,1.0,1
+tc_651,Panama proclaimed independence in 1903 from which country?,Columbia,United States,United States,0,0.0,0
+tc_652,How old was Ronald Reagan when he became US President?,69,57,57,0,0.0,0
+tc_654,Which Iowa-born artist painted American Gothic and Spring Turning?,Grant Wood,Homer E. Ford,Homer E. Ford,0,0.0,0
+tc_655,Which country does the airline Garuda come from?,Indonesia,Indonesia,Indonesia,1,1.0,1
+tc_669,Sarah Vaughan first joined which band as singer?,Earl Hines,Eckstine's band,Eckstine's band,0,0.0,1
+tc_671,Which pioneering aviator had a plane called Percival Gull?,Jean Batten,Percival Gull,Percival Gull,0,0.0,1
+tc_674,Henri Becquerel shared a Nobel prize for his work in discovering what?,Radioactivity,Spontaneous radioactivity,Spontaneous radioactivity,0,0.6667,1
+tc_675,"Who was the first white music star to record on Atlantic, through its sister label Atco?",Bobby Darin,Garfunkel,Garfunkel,0,0.0,1
+tc_676,Who took the assumed name Sebastian Melmoth when living in Paris?,Oscar Wilde,Oscar Wilde,Oscar Wilde,1,1.0,1
+tc_680,Who founded the off-Broadway theater where Hair had its premier?,Joseph Papp,Cheetah,Cheetah,0,0.0,0
+tc_681,"Established in 1919, which is the world's oldest surviving airline?",KLM,KLM,KLM,1,1.0,1
+tc_684,"""Which US First Lady said, """"No one can make you feel interior unless you consent?""""""",Eleanor Roosevelt,Margaret Thatcher,Margaret Thatcher,0,0.0,0
+tc_685,Who won super bowl X?,Pittsburgh,Pittsburgh Steelers,Pittsburgh Steelers,0,0.6667,1
+tc_686,Who brought to an end Jahangir Khan's long unbeaten run of success in squash in the 80s?,Ross Norman,Ross Norman,Ross Norman,1,1.0,1
+tc_689,Jomo Kenyatta was born into which tribe?,Kikuyu,Kikuyu,Kikuyu,1,1.0,1
+tc_692,"Bryan Abrams, Sam Walters, Mark Calderon and Kevin Thornton formed which group?",Color Me Badd,Color Me Badd,Color Me Badd,1,1.0,1
+tc_696,When was the Scrabble World championship first held?,1991,1991,1991,1,1.0,1
+tc_697,Arlanda international airport is in which country?,Sweden,Sweden,Sweden,1,1.0,1
+tc_701,What year was the centenary of Arkansas joining the Union?,1936,1836,1836,0,0.0,0
+tc_703,Who duetted with Barbra Streisand on Till I Loved You in 1988?,Don Johnson,Don Johnson,Don Johnson,1,1.0,1
+tc_706,What was first published on 21st December 1913 in the New York World?,A crossword puzzle,Crossword puzzle,Crossword puzzle,1,1.0,1
+tc_707,What finally knocked One Sweet Day off the No 1 position in the charts in the 90s?,Because You Loved Me,1996,1996,0,0.0,0
+tc_709,"Which actor paid $93,500 for the baseball which rolled between Bill Buckner's legs in game six of the 1986 World Series?",Charlie Sheen,Calvin Schiraldi,Calvin Schiraldi,0,0.0,1
+tc_710,Who was Theodore Roosevelt's Vice President between 1905 and 1909?,Charles W. Fairbanks,William Jennings Bryan,William Jennings Bryan,0,0.0,1
+tc_711,Which nation was the first to ratify the United Nations charter in 1945?,Nicaragua,United States,United States,0,0.0,0
+tc_712,What is the Alaskan terminus of the Alaskan Highway?,Fairbanks,Delta Junction,Delta Junction,0,0.0,0
+tc_713,What was Buster Keaton's actual first name?,Joseph,Joseph,Joseph,1,1.0,1
+tc_714,"From 1903 to 1958, every Pope--bar one--took which name?",Pius,Pope,Pope,0,0.0,0
+tc_720,What was the title of Kitty Kelley's book about Elizabeth Taylor?,Elizabeth Taylor: The Last Star,The Last Star,The Last Star,0,0.6667,1
+tc_722,What are the international registration letters for a vehicle form Jordan?,HKJ,J,J,0,0.0,1
+tc_726,In which country was Julie Christie born?,India,India,India,1,1.0,1
+tc_727,Which artist created the Katzenjammer Kids?,Rudolph Dirks,Rudolph Dirks,Rudolph Dirks,1,1.0,1
+tc_728,Who had a 60s No 1 hit with Johnny Angel?,Shelley Fabares,Shelley Fabares,Shelley Fabares,1,1.0,1
+tc_729,Which country does the airline VIASA come from?,Venezuela,Venezuela,Venezuela,1,1.0,0
+tc_730,Who directed Back To The Future?,Robert Zemeckis,Robert Zemeckis,Robert Zemeckis,1,1.0,1
+tc_732,Where was Che Guevara killed?,Bolivia,Bolivia,Bolivia,1,1.0,1
+tc_733,Daryl Dragon used which name when he formed a 70s duo?,Captain,Captain & Tennille,Captain & Tennille,0,0.6667,1
+tc_735,"Which has the highest population, Rode island or South Dakota?",Rhode Island,South Dakota,South Dakota,0,0.0,1
+tc_736,What was Oliver Reed's real first name?,Robert,Oliver,Oliver,0,0.0,1
+tc_740,Who wrote the song Harper Valley PTA?,Tom T. Hall,Tom T. Hall,Tom T. Hall,1,1.0,1
+tc_743,Who choreographed the first performance of Copland's Rodeo?,Agnes de Mille,Agnes de Mille,Agnes de Mille,1,1.0,1
+tc_744,Who wrote Riders of the Purple Sage?,Zane Gray,Llewellyn Thomas,Llewellyn Thomas,0,0.0,0
+tc_748,Who directed The Big Sleep and Gentlemen Prefer Blondes?,Howard Hawks,Howard Hawks,Howard Hawks,1,1.0,1
+tc_749,In which year was the talkie The Jazz Singer released?,1927,1927,1927,1,1.0,1
+tc_750,Alborg Roedslet international airport is in which country?,Denmark,Denmark,Denmark,1,1.0,1
+tc_752,What was Elton John's first US No 1 hit?,Crocodile Rock,Crocodile Rock,Crocodile Rock,1,1.0,1
+tc_753,In which decade was the Oral Roberts University founded at Tulsa?,1960s,1963,1963,0,0.0,0
+tc_755,On which label did the Beach boys record most of their 60s hits?,Capitol,Capitol Records,Capitol Records,0,0.6667,1
+tc_758,Whose musical works included Composition For Orchestra and Philomel?,Milton Babbit,Milton Babbitt,Milton Babbitt,0,0.5,0
+tc_760,What was the first state to join the Union in the 20th century?,Oklahoma,Alaska,Alaska,0,0.0,1
+tc_762,Where were the 2004 Summer Olympic Games held?,Athens,Athens,Athens,1,1.0,1
+tc_765,When she died how old was Karen Carpenter?,32,32,32,1,1.0,1
+tc_769,In which state was Charles Schulz born?,Minnesota,Minnesota,Minnesota,1,1.0,1
+tc_770,"""Who wrote, """"What is this life if full of care, We have no time to stand and stare?""""""",W H Davies,W. H. Davies,W. H. Davies,1,1.0,1
+tc_772,In what year was Oliver Stone born?,1946,1943,1943,0,0.0,0
+tc_774,What disability did singer Al Hibbler have?,He was blind,Blind,Blind,0,0.5,0
+tc_776,Which country does the airline Ansett come from?,Australia,Australia,Australia,1,1.0,1
+tc_777,Where is New York's Empire State College located?,Saratoga Springs,"Saratoga Springs, New York","Saratoga Springs, New York",1,1.0,1
+tc_784,Where was Pablo Casals buried before he was finally laid to rest in Spain?,Puerto Rico,Puerto Rico,Puerto Rico,1,1.0,1
+tc_787,Santander international airport is in which country?,Spain,Spain,Spain,1,1.0,1
+tc_788,In which year was Nigel Mansell Indy Car Champion?,1993,1993,1993,1,1.0,1
+tc_789,Thomas Marshal was Vice President to which US President?,Woodrow Wilson,John Tyler,John Tyler,0,0.0,0
+tc_790,Which year was the first after 1927 that the USA lost the Ryder Cup on home soil?,1987,1988,1988,0,0.0,0
+tc_792,Ellen Church is recognized as being the first female what?,Air Hostess,flight attendant,flight attendant,1,1.0,1
+tc_793,Which country does the airline Avensa come from?,Venezuela,Venezuela,Venezuela,1,1.0,1
+tc_794,What was the USA's biggest attack of the Vietnam War when it took place in February 1967?,Operation Junction City,Operation Rolling Thunder,Operation Rolling Thunder,0,0.3333,0
+tc_796,What was Michael Keaton's first movie?,Night Shift,The Paper,The Paper,0,0.0,0
+tc_797,What is Uma Thurman's middle name?,Karuna,Karuna,Karuna,1,1.0,1
+tc_800,What was the name of NASA's manned space project whose astronauts were chosen in 1959?,Project Mercury,Project Mercury,Project Mercury,1,1.0,1
+tc_801,In which country was Anjelica Huston born?,Ireland,California,California,0,0.0,1
+tc_806,Who preceded Hosni Mubarak as President of Egypt?,Anwar El-Sadat,Anwar Sadat,Anwar Sadat,1,1.0,1
+tc_808,What instrument is associated with Illinois-born John Lewis?,Piano,Piano,Piano,1,1.0,1
+tc_809,What type of aid was developed my Miller Hutchinson in the early years of the 20th century?,Hearing Aid,Hearing aid,Hearing aid,1,1.0,1
+tc_811,John Singer Sargent worked in which branch of the arts?,Painting,Painting,Painting,1,1.0,1
+tc_813,Cuscatlan international airport is in which country?,El Salvador,Costa Rica,Costa Rica,0,0.0,1
+tc_816,What was Gene Kelly's middle name?,Curran,Arthur,Arthur,0,0.0,0
+tc_817,What was the profession of William Eugene Smith?,Photographer,Photojournalist,Photojournalist,0,0.0,0
+tc_819,Which country does the airline Pluna come form?,Uruguay,Uruguay,Uruguay,1,1.0,1
+tc_821,Who directed A Passage To India?,David Lean,David Lean,David Lean,1,1.0,1
+tc_824,What is Gregory Peck's real first name?,Eldred,Eldred,Eldred,1,1.0,1
+tc_825,Golfer Bobby Jones was born in which state?,Georgia,Georgia,Georgia,1,1.0,1
+tc_828,What was the world's first atomic-powered ship called?,Lenin,NS Savannah,NS Savannah,0,0.0,1
+tc_831,"Which architect designed the Seagram Building, New York City?",Philip Johnson,Ludwig Mies van der Rohe,Ludwig Mies van der Rohe,0,0.0,1
+tc_835,In what year was the first performance of Copland's ballet Rodeo?,1942,1940,1940,0,0.0,0
+tc_836,Ferihegy international airport is in which country?,Hungary,Hungary,Hungary,1,1.0,0
+tc_838,Who was the defending champion when Virginia Wade won the Wimbledon singles?,Chris Evert,Betty Stöve,Betty Stöve,0,0.0,1
+tc_842,How many 'victories' did The Red Baron claim in aerial dogfights?,80,80,80,1,1.0,1
+tc_845,Who first coined the term paradigm for all the factors that influence the scientist's research?,TS Kuhn,Thomas Kuhn,Thomas Kuhn,1,1.0,1
+tc_846,In which country was Sam Neill born?,N. Ireland,Northern Ireland,Northern Ireland,1,1.0,0
+tc_848,What was Dorothy Parker's maiden name?,Rothschild,Dorothy,Dorothy,0,0.0,0
+tc_850,In which month in 1997 was The Notorious B.I.G. gunned down?,March,January,January,0,0.0,0
+tc_851,What was the official occupation of Sir Anthony Blunt who was unmasked as a Soviet spy in 1979?,Art Historian,Art historian,Art historian,1,1.0,1
+tc_852,Which famous name was accused f the abduction of Stompie Seipei?,Winnie Mandela,Winnie Mandela,Winnie Mandela,1,1.0,1
+tc_853,What was the highest rank Charles Lindbergh attained?,Brigadier General,Captain,Captain,0,0.0,0
+tc_855,Who was the second person to make a solo transatlantic flight?,Amelia Earhart,Beryl Markham,Beryl Markham,0,0.0,0
+tc_857,Who was the third wife of the leader of China's Long March?,Jiang Qing,Jiang Qing,Jiang Qing,1,1.0,1
+tc_858,In 1985 Terry Waite returned to Beirut after securing the release of four British hostages where?,Libya,Beirut,Beirut,0,0.0,0
+tc_862,UN Secretary Dag Hammarskjold was killed over which country?,Congo,DRC,DRC,0,0.0,0
+tc_863,What was the autobiography of the first president of non-Apartheid South Africa called?,Long Walk To Freedom,The Freedom Charter,The Freedom Charter,0,0.3333,0
+tc_864,Which terrorist group murdered Italian Prime Minister Aldo Moro?,Red Brigade,Red Brigades,Red Brigades,1,1.0,0
+tc_865,General Boris Gromov was the last Soviet soldier to leave where in 1989?,Afghanistan,Amu-Daria river,Amu-Daria river,0,0.0,1
+tc_868,In what year did Saddam Hussein become President of Iraq?,1979,1979,1979,1,1.0,0
+tc_870,Who became leader of the Bosnian Serbs in 1992?,Radovan Karadzic,Ivo Perišić,Ivo Perišić,0,0.0,0
+tc_871,Who was deputy commander of the 1983 US invasion of Grenada?,Norman Schwarzkopf,Major General Norman Schwarzkopf,Major General Norman Schwarzkopf,0,0.8571,1
+tc_873,What was Mother Teresa's real first name?,Agnes,Agnes,Agnes,1,1.0,1
+tc_877,Who was America's first world chess champion?,Bobby Fischer,None,None,0,0.0,0
+tc_878,Which Swiss-born Californian first used an amplifier with a guitar?,Adolph Rickenbacker,Alvino Rey,Alvino Rey,0,0.0,0
+tc_879,Who was chairman of the Watergate hearings?,Sam Ervin,Sam Ervin,Sam Ervin,1,1.0,1
+tc_882,Who was credited with popularizing the term rock 'n' roll?,Alan Freed,Alan Freed,Alan Freed,1,1.0,1
+tc_883,What were Gary Gilmore's final words before his execution in 1977?,Let's do it,Let's do this,Let's do this.,0,0.75,0
+tc_884,In which country was Ivana Trump born and brought up?,Czechoslovakia,United States,United States,0,0.0,0
+tc_885,Who wrote the stage musical Cabaret?,Bob Fosse,Stephen Sondheim,Stephen Sondheim,0,0.0,0
+tc_887,Flamenco dancer Joaquin Cortes hit the headlines in 1996 over his relationship with which supermodel?,Naomi Campbell,Naomi Campbell,Naomi Campbell,1,1.0,1
+tc_892,How old was George Gershwin when he died?,38,38,38,1,1.0,1
+tc_895,"Which golfer became only the fifth in history to win both the British and US Open championships in the same year, in 1982?",Tom Watson,Arnold Palmer,Arnold Palmer,0,0.0,0
+tc_896,How many times did tennis legend Jimmy Connors win the US Open in the 1970s?,Three,3,3,1,1.0,1
+tc_898,Which pop star did model Iman marry in 1992?,David Bowie,David Bowie,David Bowie,1,1.0,1
+tc_900,Which actress links Dorothy in The Golden Girls and Maude Findlay in Maude?,Bea Arthur,Bea Arthur,Bea Arthur,1,1.0,1
+tc_902,What was the name of Jed's nephew in The Beverly Hillbillies?,Jethro Bodine,Amos Clampett,Amos Clampett,0,0.5,1
+tc_906,What was Green Acres called on radio?,Granby's Green Acres,Granby's Green Acres,Granby's Green Acres,1,1.0,1
+tc_907,"Which 90s sitcom character was said to be a symbol of failing values which caused LA riots, according to Dan Quayle?",Murphy Brown,Murphy Brown,Murphy Brown,1,1.0,1
+tc_908,According to the series when was the Cheers bar founded?,1895,1975,1975,0,0.0,0
+tc_909,Which sitcom with Vickie Lawrence was a spin-off from the Carol Burnett Show?,Mama's Family,Mama's Family,Mama's Family,1,1.0,1
+tc_911,Who was creator and executive producer of Magnum PI?,Donald P. Bellisario,"Theodore ""T.C."" Calvin","Theodore ""T.C."" Calvin",0,0.0,1
+tc_913,What was the name of the vet in Daktari?,Marsh Tracy,Dr. Marsh Tracy,Dr. Marsh Tracy,0,0.8,1
+tc_915,Who bought CBS in 1929 and remained on the board until 1983?,William S. Paley,Adolph Zukor,Adolph Zukor,0,0.0,0
+tc_917,Which executive producer of Dream On is well known for films such as Trading Places?,John Landis,John Landis,John Landis,1,1.0,1
+tc_918,"""To which interviewer did Richard Nixon say, """"I never cry except in public?""",David Frost,David Frost,David Frost,1,1.0,1
+tc_919,Who did Dick Van Dyke play in The Dick Van Dyke Show?,Rob Petrie,Robbie Petrie,Robbie Petrie,0,0.5,1
+tc_920,Which English actress and star of Primary Colors appeared as a guest in Cheers?,Emma Thompson,Emma Thompson,Emma Thompson,1,1.0,1
+tc_921,What was the first sitcom to reach No 1 in the Nielsen ratings?,I Love Lucy,I Love Lucy,I Love Lucy,1,1.0,1
+tc_922,Who in the singing Jackson family appeared in Different Strokes?,Janet,Jackie,Jackie,0,0.0,0
+tc_923,What was the first spin-off from The Beverly Hillbillies called?,Petticoat Junction,Petticoat Junction,Petticoat Junction,1,1.0,1
+tc_924,"Which series was a spin off from the Golden Girls spin-off, Empty Nest?",Nurses,Nurses,Nurses,1,1.0,1
+tc_928,Which character did Burt Reynolds play in Evening Shade?,Wood Newton,Wood Newton,Wood Newton,1,1.0,1
+tc_929,Which comedian starred in the ABC sitcom Chicken Soup?,Jackie Mason,Jackie Mason,Jackie Mason,1,1.0,1
+tc_930,Who did Debbie play in The Debbie Reynolds Show?,Debbie Thompson,Debbie Thompson,Debbie Thompson,1,1.0,1
+tc_933,"Dorothy, Rose, Sophia and who else formed the Golden Girls?",Blanch,Blanche,Blanche,0,0.0,0
+tc_934,Who first funded Sesame Street?,Children's Television Workshop,CTW,CTW,0,0.0,0
+tc_936,In Family Affair what was the butler called?,French,Robert Roberts,Robert Roberts,0,0.0,0
+tc_939,"In the Addams Family, what is Gomez's octopus called?",Aristotle,"Gomez's octopus is called the ""Gomez Octopus"" or ""Gomez's Octopus.","Gomez's octopus is called the ""Gomez Octopus"" or ""Gomez's Octopus.""",0,0.1538,0
+tc_942,Which character did Betty White play in The Betty White Show?,Joyce Whitman,Joyce Whitman,Joyce Whitman,1,1.0,1
+tc_943,During the series Roseanne changed her name to Arnold from what?,Barr,Her divorce,Her divorce,0,0.0,1
+tc_944,Which hotel sitcom was based on the British series Fawlty Towers?,Amanda's,Fawlty Towers,Fawlty Towers,0,0.0,0
+tc_950,In which year did Tanganyika and Zanzibar merge to form Tanzania?,1964,1964,1964,1,1.0,1
+tc_951,In which decade did motor car pioneer Henry Ford die?,1940s,1940s,1940s,1,1.0,0
+tc_953,"Ed Gagliardi, Al Greenwood and Dennis Elliot have all been in which group?",Foreigner,Foreigner,Foreigner,1,1.0,1
+tc_956,"""Which song starts, """"On a dark desert highway?""""""",Hotel California,Hotel California,Hotel California,1,1.0,1
+tc_959,What was Rambo's first name?,John,John,John,1,1.0,1
+tc_960,When did field hockey become an Olympic event for men?,1908,1908,1908,1,1.0,0
+tc_965,Bill Cosby had a professional trial in which sport?,Football,Basketball,Basketball,0,0.0,0
+tc_966,What was the first film Alfred Hitchcock made in Hollywood?,Rebecca,The Lady Vanishes,The Lady Vanishes,0,0.0,0
+tc_968,Bujumbura international airport is in which country?,Burundi,Burundi,Burundi,1,1.0,1
+tc_970,The painting The Scream was stolen form which city in 1994?,Oslo,Oslo,Oslo,1,1.0,1
+tc_971,What was Paul Newman's first movie?,The Silver Chalice,The Great Escape,The Great Escape,0,0.0,0
+tc_975,Which University of Wisconsin has the highest enrolment figure?,Madison,University of Wisconsin–Madison,University of Wisconsin–Madison,0,0.2,1
+tc_979,What is Diane Keaton's real name?,Diane Hall,Diane Hall,Diane Hall,1,1.0,1
+tc_983,Which word used to be in the name of The San Francisco Ballet?,Opera,Performing Arts Orchestra,Performing Arts Orchestra,0,0.0,1
+tc_986,What nationality were Mother Teresa's parents?,Albanian,Romanian,Romanian,0,0.0,0
+tc_987,Who had a 60s No 1 hit with I'm Telling You Now?,Freddie & The Dreamers,Freddie and the Dreamers,Freddie and the Dreamers,1,1.0,1
+tc_991,Which philosopher wrote Eros and Civilization and One Dimensional Man?,Herbert Marcuse,Herbert Marcuse,Herbert Marcuse,1,1.0,1
+tc_993,What are the international registration letters of a vehicle from Sri Lanka?,CL,SL,SL,0,0.0,0
+tc_994,Who directed the movie East of Eden?,Elia Kazan,Elia Kazan,Elia Kazan,1,1.0,1
+tc_997,In which year did Count Basie die?,1984,1984,1984,1,1.0,1
+tc_1001,Which bridge is the subject of Hart Crane's The bridge?,Brooklyn Bridge,Brooklyn Bridge,Brooklyn Bridge,1,1.0,1
+tc_1002,Who is credited with inventing the Tarzan yodel?,Johnny Weissmuller,None,None,0,0.0,0
+tc_1010,In which state do most Cree Indians live in the USA?,Montana,Montana,Montana,1,1.0,1
+tc_1011,Bob Dole trained for which profession although he didn't qualify?,Doctor,None,None,0,0.0,0
+tc_1012,Out of 11 series of prime time seasons how many times did Happy days make the Nielsen Top Twenty?,Eight,1,1,0,0.0,0
+tc_1013,Who wrote the novel Watership Down?,Richard Adams,Richard Adams,Richard Adams,1,1.0,0
+tc_1014,Who was the Prime Minister of Australia from 1983 - 1991?,Bob Hawke,Bob Hawke,Bob Hawke,1,1.0,1
+tc_1016,On which river was the Kariba Dam built?,Zambezi,Zambezi River,Zambezi River,1,1.0,1
+tc_1017,Detroit born Diana Earle became famous under which name?,Diana Ross,Supremes,Supremes,0,0.0,1
+tc_1018,Who wrote God Bless America?,Irving Berlin,Irving Berlin,Irving Berlin,1,1.0,1
+tc_1019,What was Sean Penn's first movie?,Taps,The Indian Runner (1991),The Indian Runner (1991),0,0.0,0
+tc_1021,Who had and 80s NO 1 with The Tide is High?,Blondie,Blondie,Blondie,1,1.0,1
+tc_1022,In which Bond film did Britt Ekland appear?,The Man With The Golden Gun,The Man with the Golden Gun,The Man with the Golden Gun,1,1.0,1
+tc_1025,What is Mick Jagger's middle name?,Philip,Michael,Michael,0,0.0,1
+tc_1027,Boxer Jack Dempsey hailed from which state?,Colorado,New York,New York,0,0.0,0
+tc_1030,Which British liner was sunk by a German submarine in 1915?,Lusitania,Lusitania,Lusitania,1,1.0,1
+tc_1031,Which role as 'the other woman' won Glenn Close her first Oscar nomination?,Fatal Attraction,Fatal Attraction,Fatal Attraction,1,1.0,1
+tc_1032,Who wrote the novel The Godfather?,Mario Puzo,Mario Puzo,Mario Puzo,1,1.0,1
+tc_1036,Jack Sharkey was a world champion in which sport?,Boxing,Boxing,Boxing,1,1.0,1
+tc_1038,What was Marilyn Monroe's last film?,The Misfits,The Misfits,The Misfits,1,1.0,1
+tc_1039,What was Bix Beiderbecke's principal musical instrument?,Cornet,Cornet,Cornet,1,1.0,1
+tc_1040,US-born Adulyadej Bhumibol became king of which Asian country?,Thailand,Thailand,Thailand,1,1.0,1
+tc_1041,In 1971 Leonard Bernstein wrote a Mass in whose memory?,John F. Kennedy,John F. Kennedy,John F. Kennedy,1,1.0,1
+tc_1042,Who had a big 50s No 1 with A Big Hunk O' Love?,Elvis Presley,Elvis Presley,Elvis Presley,1,1.0,1
+tc_1043,Whose first hit was Maybellene in 1955?,Chuck Berry,Chuck Berry,Chuck Berry,1,1.0,1
+tc_1044,What goes after Love Will Never Do on Janet Jackson's 1990 hit?,Without you,Love Will Never Do (Without You),Love Will Never Do (Without You),0,0.5,1
+tc_1045,Which Gloria co-founded Ms magazine?,Steinem,Gloria Steinem,Gloria Steinem,1,1.0,1
+tc_1046,A Fistfull of Dollars was filmed on location in which country?,Italy,Italy,Italy,1,1.0,0
+tc_1047,Which country lies immediately to the south of Estonia?,Latvia,Latvia,Latvia,1,1.0,1
+tc_1049,In which year was the University of Alaska Anchorage founded?,1954,1954,1954,1,1.0,1
+tc_1050,What star sign is shared by peter Gabriel and Stevie Wonder?,Taurus,Leo,Leo,0,0.0,1
+tc_1051,What was John Huston's last movie?,The Dead,The Last Picture Show,The Last Picture Show,0,0.0,0
+tc_1052,Who won Super Bowl III?,New York Jets,New York Jets,New York Jets,1,1.0,0
+tc_1054,What is Marie Osmond's real first name?,Olive,Marie,Marie,0,0.0,1
+tc_1058,Calabar international airport is in which country?,Nigeria,Nigeria,Nigeria,1,1.0,1
+tc_1060,Which country did Thor Heyerdahl's Kon-Tiki set sail from on its journey to Eastern Polynesia?,Peru,Peru,Peru,1,1.0,1
+tc_1061,Donna Gaines is better known by which name?,Donna Summer,Donna Summer,Donna Summer,1,1.0,1
+tc_1062,Which element is named after Pierre and Marie Curie?,Curium,Curium,Curium,1,1.0,1
+tc_1063,By the end of the 20th century how many times had Meryl Streep been nominated for an Oscar?,Nine,14,14,0,0.0,0
+tc_1064,Both Richard and Karen Carpenter came fro which state?,Connecticut,New York,New York,0,0.0,0
+tc_1066,What was Mr. Magoo's first name?,Quincy,Quincy,Quincy,1,1.0,1
+tc_1071,Which rock star featured in Marvel's 50th issue of Marvel Premiere in 1979?,Alice Cooper,Alice Cooper,Alice Cooper,1,1.0,1
+tc_1072,Who was runner-up when Jody Scheckter won motor racing's Formula One Championship?,Gilles Villeneuve,None,None,0,0.0,0
+tc_1075,In what year of the 1990s was baseball's World Series canceled?,1994,1994,1994,1,1.0,1
+tc_1080,Who first flew in Friendship 7?,John Glenn,John Glenn,John Glenn,1,1.0,1
+tc_1081,Who had a 50s No 1 with Stagger Lee?,Lloyd Price,Pacific Gas & Electric,Pacific Gas & Electric,0,0.0,0
+tc_1084,Who wrote the novel Gentlemen Prefer Blondes?,Anita Loos,Anita Loos,Anita Loos,1,1.0,1
+tc_1086,Which country does the airline Gulf Air come from?,Bahrain,Bahrain,Bahrain,1,1.0,1
+tc_1088,What is Alistair Cooke's real first name?,Alfred,Alfred,Alfred,1,1.0,1
+tc_1089,How is seriously rich Percy Miller better known?,Master P,Master P,Master P,1,1.0,1
+tc_1090,How old was Laurel and Hardy producer Hal Roach when he died in 1992?,100,100,100,1,1.0,0
+tc_1091,Who was West German Chancellor from 1969 to 1974? Willy Brandt.,Willy Brandt,Willy Brandt,Willy Brandt,1,1.0,1
+tc_1092,What sort of Menace was the 1999 Star Wars movie?,Phantom,Phantom,Phantom,1,1.0,1
+tc_1093,What was the name of Drew Barrymore's character in E.T.?,Gertie,E.T,E.T.,0,0.0,0
+tc_1094,Which ER star played opposite Jenny Seagrove in Don' Go Breaking My Heart?,Anthony Edwards,Angela Bassett,Angela Bassett,0,0.0,1
+tc_1097,Who played Rick Deckard in Blade Runner?,Harrison Ford,Harrison Ford,Harrison Ford,1,1.0,1
+tc_1100,What was the fourth Alien film called?,Alien Resurrection,Alien 3,Alien 3,0,0.5,0
+tc_1101,What number Star Trek movie was called The Wrath of Khan?,II,2,2,1,1.0,1
+tc_1103,Which King did Leonardo Di Caprio play in The Man in the Iron Mask?,Louis XIV,Louis XIII,Louis XIII,0,0.5,0
+tc_1104,Which role did Rupert Everett play in The Madness of King George?,The Prince of Wales,"George, the Prince of Wales","George, the Prince of Wales",0,0.8571,1
+tc_1107,What was Stanley Kubrick's final movie?,Eyes Wide Shut,2001: A Space Odyssey,2001: A Space Odyssey,0,0.0,0
+tc_1109,Who tries to save the world from virtual reality in The Matrix?,Keanu Reeves,Neo,Neo,0,0.0,0
+tc_1110,Which decade does Michael J Fox go back to in Back to the Future?,50s,1985,1985,0,0.0,0
+tc_1111,In which 90s movie did Al Pacino play retired Colonel Frank Slade?,Scent of a Woman,Scent of a Woman,Scent of a Woman,1,1.0,1
+tc_1112,What is the name of Kate Winslet's character in Titanic?,Rose,Rose,Rose,1,1.0,1
+tc_1113,Which spin-off from a 60s sitcom was a 1999 movie with Jeff Daniels and Christopher Lloyd?,My Favorite Martian,My Favorite Martian,My Favorite Martian,1,1.0,1
+tc_1118,Who played the young Obi-Wan Kenobi in the Star Wars prequel?,Ewan McGregor,Ewan McGregor,Ewan McGregor,1,1.0,1

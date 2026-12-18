@@ -78,6 +78,8 @@ class DenseRetriever:
         if cache_file is not None and os.path.exists(cache_file):
             self.load_cache()
         self.index_ = None
+        # if set, the embeddings of the whole corpus are saved in this .npy file
+        self.matrix_file = None
 
     def load_cache(self):
         saved = np.load(self.cache_file)
@@ -106,11 +108,35 @@ class DenseRetriever:
             if self.cache_file is not None:
                 self.save_cache()
 
+    def encode_corpus(self, texts, block_size=50000):
+        """Embeddings of a big corpus, as one matrix. It is much lighter than the cache
+        (no dictionary and no copies). It is saved in matrix_file to reuse it."""
+        if os.path.exists(self.matrix_file):
+            matrix = np.load(self.matrix_file)
+            if len(matrix) != len(texts):
+                raise ValueError(f"{self.matrix_file} is from another corpus, delete it")
+            return matrix
+        dim = self.model.get_embedding_dimension()
+        matrix = np.empty((len(texts), dim), dtype=np.float32)
+        for start in range(0, len(texts), block_size):
+            block = texts[start:start + block_size]
+            matrix[start:start + len(block)] = self.model.encode_document(
+                block, batch_size=self.batch_size, normalize_embeddings=True,
+                convert_to_numpy=True, show_progress_bar=False,
+            )
+            print(f"Encoded {start + len(block)}/{len(texts)} passages", flush=True)
+        os.makedirs(os.path.dirname(self.matrix_file) or ".", exist_ok=True)
+        np.save(self.matrix_file, matrix)
+        return matrix
+
     def index(self, texts):
         import faiss
 
-        self.encode_passages(texts)
-        matrix = np.stack([self.cache[text_key(t)] for t in texts])
+        if self.matrix_file is not None:
+            matrix = self.encode_corpus(texts)
+        else:
+            self.encode_passages(texts)
+            matrix = np.stack([self.cache[text_key(t)] for t in texts])
         self.index_ = faiss.IndexFlatIP(matrix.shape[1])
         self.index_.add(matrix)
 

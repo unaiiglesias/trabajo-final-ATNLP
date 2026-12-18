@@ -1,0 +1,18 @@
+{
+  "run": "val_dev500__full__bm25+minilm__c100",
+  "split": "val_dev500",
+  "setting": "full",
+  "retriever": "bm25+minilm",
+  "chunk_size": 100,
+  "overlap": 20,
+  "questions": 500,
+  "seconds": 16.8,
+  "recall": {
+    "R@1": 70.0,
+    "R@5": 83.2,
+    "R@10": 85.8,
+    "R@20": 87.8,
+    "R@50": 90.0
+  },
+  "rerank_ms_per_question": 33.6
+}

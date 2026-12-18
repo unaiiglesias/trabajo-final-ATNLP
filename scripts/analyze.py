@@ -33,6 +33,14 @@ STYLES = {
     "dense": ("#eb6834", "s"),
     "hybrid": ("#1baf7a", "^"),
 }
+# the same, for the runs with a reranker
+RERANKER_STYLES = {
+    "minilm": ("#eda100", "v"),
+    "bge-m3": ("#4a3aa7", "D"),
+}
+# our main system, chosen on val_dev500. We take the examples from it
+MAIN_RETRIEVER = "full hybrid-bge-small+bge-m3"
+MAIN_K = 10
 
 
 # ---------- loading the results ----------
@@ -196,11 +204,13 @@ def write_reranker(retrieval_dir, split, out_dir):
 # ---------- examples ----------
 
 def write_examples(runs, rag_runs, out_dir, n_examples):
-    """Random examples of each type, for the RAG run with the best EM of each model."""
+    """Random examples of each type, for the main system with each model (or the best RAG run, if missing)."""
     rng = random.Random(0)  # fixed seed, so we always get the same examples
-    text = "# Examples\n\nFor each model we use its RAG run with the best EM.\n"
+    text = "# Examples\n\nWe use our main system with each model.\n"
     for model in sorted({run["model_name"] for run in rag_runs}):
-        best = max([r for r in rag_runs if r["model_name"] == model], key=lambda r: r["exact_match"])
+        model_runs = [r for r in rag_runs if r["model_name"] == model]
+        main_runs = [r for r in model_runs if r["retriever"] == MAIN_RETRIEVER and r["k"] == MAIN_K]
+        best = max(main_runs or model_runs, key=lambda r: r["exact_match"])
         closed = find_closed_book(runs, best)
         by_retrieval = group_by_retrieval(best)
         sections = [("Answer retrieved but the model is wrong", by_retrieval["retrieved_wrong"]),
@@ -232,7 +242,7 @@ def get_line_style(retriever):
         style["linestyle"] = "--"
         style["markerfacecolor"] = "white"
     if "+" in retriever:
-        style["linestyle"] = "-."
+        style["color"], style["marker"] = RERANKER_STYLES[retriever.split("+")[1]]
     return style
 
 
@@ -252,8 +262,10 @@ def plot_em_vs_k(runs, path):
     fig, axes = plt.subplots(1, len(models), figsize=(4.5 * len(models), 4.2), sharey=True, squeeze=False)
     for ax, model in zip(axes[0], models):
         model_runs = [r for r in runs if r["model_name"] == model]
-        # the pooled corpus is left out of this plot, so there is one line per retriever
-        rag = [r for r in model_runs if r["retriever"].startswith("per_question")]
+        # only the full corpus is plotted (if there are runs), so there is one line per retriever
+        rag = [r for r in model_runs if r["mode"] == "rag"]
+        setting = "full" if any(r["retriever"].startswith("full ") for r in rag) else "per_question"
+        rag = [r for r in rag if r["retriever"].startswith(setting + " ")]
         for name in sorted({r["retriever"] for r in rag}):
             line = [r for r in rag if r["retriever"] == name]
             short = name.split()[1]
@@ -268,11 +280,11 @@ def plot_em_vs_k(runs, path):
         ax.set_title(model)
         ax.set_xlabel("passages in the prompt (k)")
         ax.set_xticks(ks)
-        ax.set_ylim(bottom=0)
+        ax.set_ylim(0, 100)
         clean_axes(ax)
     axes[0][0].set_ylabel("Exact Match (%)")
     handles, labels = axes[0][0].get_legend_handles_labels()
-    fig.legend(handles, labels, loc="outside lower center", ncols=len(labels), frameon=False)
+    fig.legend(handles, labels, loc="outside lower center", ncols=4, frameon=False)
     fig.set_layout_engine("constrained")
     fig.savefig(path, dpi=200)
     plt.close(fig)

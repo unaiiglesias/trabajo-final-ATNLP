@@ -1,0 +1,17 @@
+{
+  "run": "val_dev500__full__hybrid-bge-small__c100",
+  "split": "val_dev500",
+  "setting": "full",
+  "retriever": "hybrid:bge-small",
+  "chunk_size": 100,
+  "overlap": 20,
+  "questions": 500,
+  "seconds": 204.0,
+  "recall": {
+    "R@1": 53.8,
+    "R@5": 79.8,
+    "R@10": 86.4,
+    "R@20": 91.0,
+    "R@50": 94.8
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "run": "val_dev500__Qwen3.5-2B__oracle__k5",
+  "split": "val_dev500",
+  "model": "Qwen/Qwen3.5-2B",
+  "backend": "vllm",
+  "mode": "oracle",
+  "retrieval": null,
+  "k": 5,
+  "questions": 500,
+  "no_context": 12,
+  "seconds": 6.8,
+  "exact_match": 71.6,
+  "f1": 77.26
+}

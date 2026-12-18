@@ -1,0 +1,17 @@
+{
+  "run": "val_dev500__pooled__dense-qwen3-emb__c100",
+  "split": "val_dev500",
+  "setting": "pooled",
+  "retriever": "dense:qwen3-emb",
+  "chunk_size": 100,
+  "overlap": 20,
+  "questions": 500,
+  "seconds": 43.1,
+  "recall": {
+    "R@1": 61.0,
+    "R@5": 83.6,
+    "R@10": 88.6,
+    "R@20": 92.4,
+    "R@50": 95.8
+  }
+}

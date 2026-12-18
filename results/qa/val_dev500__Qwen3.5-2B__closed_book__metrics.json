@@ -1,0 +1,14 @@
+{
+  "run": "val_dev500__Qwen3.5-2B__closed_book",
+  "split": "val_dev500",
+  "model": "Qwen/Qwen3.5-2B",
+  "backend": "vllm",
+  "mode": "closed_book",
+  "retrieval": null,
+  "k": 0,
+  "questions": 500,
+  "no_context": 500,
+  "seconds": 0.9,
+  "exact_match": 19.6,
+  "f1": 24.31
+}

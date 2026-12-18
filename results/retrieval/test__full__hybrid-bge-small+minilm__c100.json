@@ -1,0 +1,18 @@
+{
+  "run": "test__full__hybrid-bge-small+minilm__c100",
+  "split": "test",
+  "setting": "full",
+  "retriever": "hybrid:bge-small+minilm",
+  "chunk_size": 100,
+  "overlap": 20,
+  "questions": 297,
+  "seconds": 10.6,
+  "recall": {
+    "R@1": 83.16,
+    "R@5": 97.31,
+    "R@10": 98.99,
+    "R@20": 99.33,
+    "R@50": 99.66
+  },
+  "rerank_ms_per_question": 35.7
+}

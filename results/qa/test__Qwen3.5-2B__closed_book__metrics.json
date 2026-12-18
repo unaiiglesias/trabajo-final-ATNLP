@@ -1,0 +1,14 @@
+{
+  "run": "test__Qwen3.5-2B__closed_book",
+  "split": "test",
+  "model": "Qwen/Qwen3.5-2B",
+  "backend": "vllm",
+  "mode": "closed_book",
+  "retrieval": null,
+  "k": 0,
+  "questions": 297,
+  "no_context": 297,
+  "seconds": 0.6,
+  "exact_match": 31.99,
+  "f1": 37.62
+}

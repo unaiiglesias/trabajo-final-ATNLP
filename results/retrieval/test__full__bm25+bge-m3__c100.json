@@ -1,0 +1,18 @@
+{
+  "run": "test__full__bm25+bge-m3__c100",
+  "split": "test",
+  "setting": "full",
+  "retriever": "bm25+bge-m3",
+  "chunk_size": 100,
+  "overlap": 20,
+  "questions": 297,
+  "seconds": 62.9,
+  "recall": {
+    "R@1": 89.23,
+    "R@5": 98.65,
+    "R@10": 98.65,
+    "R@20": 98.99,
+    "R@50": 98.99
+  },
+  "rerank_ms_per_question": 211.6
+}
