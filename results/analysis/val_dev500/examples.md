@@ -2,264 +2,280 @@
 
 We use our main system with each model.
 
-## Qwen3.5-2B (RAG per_question hybrid-bge-small+bge-m3, k=5)
+## Qwen3.5-2B (RAG full hybrid-bge-small+bge-m3, k=10)
 
-### Answer retrieved but the model is wrong (134 questions)
+### Answer retrieved but the model is wrong (124 questions)
 
-- **In which country was Sam Neill born?** (tc_846)
-  - gold: N. Ireland
-  - RAG: New Zealand (F1 = 0.00)
-  - closed-book: Scotland
-- **Which golfer became only the fifth in history to win both the British and US Open championships in the same year, in 1982?** (tc_895)
-  - gold: Tom Watson
-  - RAG: Jack Nicklaus (F1 = 0.00)
-  - closed-book: Arnold Palmer
-- **Where is the multinational Nestle based?** (tc_63)
-  - gold: Switzerland
-  - RAG: Vevey, Switzerland (F1 = 0.67)
-  - closed-book: Switzerland
-- **Who was Theodore Roosevelt's Vice President between 1901 and 1905?** (tc_570)
-  - gold: No one
-  - RAG: Charles Warren Fairbanks (F1 = 0.00)
-  - closed-book: William Howard Taft
-- **Who tries to save the world from virtual reality in The Matrix?** (tc_1109)
-  - gold: Keanu Reeves
-  - RAG: Neo (F1 = 0.00)
-  - closed-book: Neo
+- **What was the first film Alfred Hitchcock made in Hollywood?** (tc_966)
+  - gold: Rebecca
+  - RAG: Rebecca (1940) (F1 = 0.67)
+  - closed-book: The 39 Steps
+- **Who was born first, James Caan or Michael Douglas?** (tc_508)
+  - gold: James Caan
+  - RAG: Michael Douglas (F1 = 0.00)
+  - closed-book: Michael Douglas
+- **Which Swiss-born Californian first used an amplifier with a guitar?** (tc_878)
+  - gold: Adolph Rickenbacker
+  - RAG: Dick Dale (F1 = 0.00)
+  - closed-book: Les Paul
+- **What was Sean Penn's first movie?** (tc_1019)
+  - gold: Taps
+  - RAG: The Indian Runner (1991) (F1 = 0.00)
+  - closed-book: The Departed
+- **In which John Logie Baird invent television?** (tc_528)
+  - gold: 1920s
+  - RAG: 1925 (F1 = 0.00)
+  - closed-book: 1926
 
-### Answer not retrieved but the model is right (2 questions)
+### Answer not retrieved but the model is right (4 questions)
 
-- **In which decade did motor car pioneer Henry Ford die?** (tc_951)
-  - gold: 1940s
-  - RAG: 1940s (F1 = 1.00)
-  - closed-book: 1920s
 - **On a computer keyboard, which letter is between G ad J?** (tc_535)
   - gold: H
   - RAG: H (F1 = 1.00)
   - closed-book: H
+- **In which decade was the Oral Roberts University founded at Tulsa?** (tc_753)
+  - gold: 1960s
+  - RAG: 1960s (F1 = 1.00)
+  - closed-book: 1920s
+- **What star sign is shared by peter Gabriel and Stevie Wonder?** (tc_1050)
+  - gold: Taurus
+  - RAG: Taurus (F1 = 1.00)
+  - closed-book: Leo
+- **How old was Laurel and Hardy producer Hal Roach when he died in 1992?** (tc_1090)
+  - gold: 100
+  - RAG: 100 (F1 = 1.00)
+  - closed-book: 82
 
-### Retrieval helps (240 questions)
+### Retrieval helps (257 questions)
 
-- **What was the name of Drew Barrymore's character in E.T.?** (tc_1093)
-  - gold: Gertie
-  - RAG: Gertie (F1 = 1.00)
-  - closed-book: E.T
-- **Ed Gagliardi, Al Greenwood and Dennis Elliot have all been in which group?** (tc_953)
-  - gold: Foreigner
-  - RAG: Foreigner (F1 = 1.00)
-  - closed-book: The Three Stooges
-- **In which state do most Cree Indians live in the USA?** (tc_1010)
-  - gold: Montana
-  - RAG: Montana (F1 = 1.00)
-  - closed-book: North Dakota
-- **In the Robin Hood stories, what was the real name of Little John?** (tc_386)
-  - gold: John Little
-  - RAG: John Little (F1 = 1.00)
-  - closed-book: John
-- **Balice international airport is in which country?** (tc_649)
-  - gold: Poland
-  - RAG: Poland (F1 = 1.00)
-  - closed-book: Italy
+- **Who wrote Riders of the Purple Sage?** (tc_744)
+  - gold: Zane Gray
+  - RAG: Zane Grey (F1 = 1.00)
+  - closed-book: Robert A. Heinlein
+- **Which rock star featured in Marvel's 50th issue of Marvel Premiere in 1979?** (tc_1071)
+  - gold: Alice Cooper
+  - RAG: Alice Cooper (F1 = 1.00)
+  - closed-book: Tommy Lee Jones
+- **Who was the third wife of the leader of China's Long March?** (tc_857)
+  - gold: Jiang Qing
+  - RAG: Jiang Qing (F1 = 1.00)
+  - closed-book: Zhou Enlai
+- **Carrasco international airport is in which country?** (tc_562)
+  - gold: Uruguay
+  - RAG: Uruguay (F1 = 1.00)
+  - closed-book: Venezuela
+- **In which country was Arnold Schwarzenegger born?** (tc_334)
+  - gold: Austria
+  - RAG: Austria (F1 = 1.00)
+  - closed-book: USA
 
-### Retrieval hurts (13 questions)
+### Retrieval hurts (12 questions)
 
 - **What was the Statue of Liberty originally called?** (tc_331)
   - gold: Liberty Enlightening the World
-  - RAG: La Liberté éclairant le monde (F1 = 0.00)
+  - RAG: Bedloe's Island (F1 = 0.00)
   - closed-book: Liberty Enlightening the World
-- **What was the profession of William Eugene Smith?** (tc_817)
-  - gold: Photographer
-  - RAG: Photojournalist (F1 = 0.00)
-  - closed-book: Photographer
-- **Which country was called Upper Volta until 1984?** (tc_215)
-  - gold: Burkina Faso
-  - RAG: Republic of Upper Volta (F1 = 0.20)
-  - closed-book: Burkina Faso
-- **John Singer Sargent worked in which branch of the arts?** (tc_811)
-  - gold: Painting
-  - RAG: Portrait painter (F1 = 0.67)
-  - closed-book: Painting
 - **Which parallel was the truce line in the Korean War?** (tc_130)
   - gold: 38th Parallel
   - RAG: 38th (F1 = 0.67)
   - closed-book: 38th Parallel
-
-## Qwen3.5-4B (RAG per_question hybrid-bge-small+bge-m3, k=5)
-
-### Answer retrieved but the model is wrong (98 questions)
-
-- **How many vice presidents did Franklin D Roosevelt have?** (tc_314)
-  - gold: Three
-  - RAG: Two (F1 = 0.00)
-  - closed-book: Three
-- **Nickelodeon was founded in 1979 by which company?** (tc_125)
-  - gold: Warner Amex
-  - RAG: Warner Cable (F1 = 0.50)
-  - closed-book: Paramount
+- **In which decade was Arnold Schwarzenegger born?** (tc_85)
+  - gold: 1950s
+  - RAG: 1940s (F1 = 0.00)
+  - closed-book: 1950s
 - **What is the name of Kate Winslet's character in Titanic?** (tc_1112)
   - gold: Rose
   - RAG: Rose DeWitt Bukater (F1 = 0.50)
   - closed-book: Rose
-- **1998 was the Chinese year of which creature?** (tc_98)
-  - gold: Tiger
-  - RAG: Goat (F1 = 0.00)
-  - closed-book: Dragon
-- **Which Swiss-born Californian first used an amplifier with a guitar?** (tc_878)
-  - gold: Adolph Rickenbacker
-  - RAG: George Barnes (F1 = 0.00)
-  - closed-book: Les Paul
+- **"Which song starts, ""On a dark desert highway?"""** (tc_956)
+  - gold: Hotel California
+  - RAG: Love's Dear Yearning (F1 = 0.00)
+  - closed-book: Hotel California
 
-### Answer not retrieved but the model is right (8 questions)
+## Qwen3.5-4B (RAG full hybrid-bge-small+bge-m3, k=10)
 
+### Answer retrieved but the model is wrong (101 questions)
+
+- **Which company was responsible for the oil spill in New York harbor in 1990?** (tc_333)
+  - gold: Exxon
+  - RAG: ExxonMobil (F1 = 0.00)
+  - closed-book: Amoco
+- **On which Caribbean island did Princess Diana spend he first Christmas after her divorce was announced?** (tc_84)
+  - gold: Barbuda
+  - RAG: Saint Lucia (F1 = 0.00)
+  - closed-book: Bermuda
+- **Which British liner was sunk by a German submarine in 1915?** (tc_1030)
+  - gold: Lusitania
+  - RAG: RMS Lusitania (F1 = 0.67)
+  - closed-book: HMS Hesperus
+- **Where is the multinational Nestle based?** (tc_63)
+  - gold: Switzerland
+  - RAG: Vevey, Switzerland (F1 = 0.67)
+  - closed-book: Switzerland
+- **Who first funded Sesame Street?** (tc_934)
+  - gold: Children's Television Workshop
+  - RAG: Carnegie Foundation (F1 = 0.00)
+  - closed-book: Carnegie Corporation of New York
+
+### Answer not retrieved but the model is right (10 questions)
+
+- **Cuscatlan international airport is in which country?** (tc_813)
+  - gold: El Salvador
+  - RAG: El Salvador (F1 = 1.00)
+  - closed-book: El Salvador
+- **What star sign is shared by peter Gabriel and Stevie Wonder?** (tc_1050)
+  - gold: Taurus
+  - RAG: Taurus (F1 = 1.00)
+  - closed-book: Aries
+- **On a computer keyboard, which letter is between G ad J?** (tc_535)
+  - gold: H
+  - RAG: H (F1 = 1.00)
+  - closed-book: H
+- **What are the international registration letters of a vehicle from Brunei?** (tc_581)
+  - gold: BRU
+  - RAG: BRU (F1 = 1.00)
+  - closed-book: B
 - **What year was the centenary of Arkansas joining the Union?** (tc_701)
   - gold: 1936
   - RAG: 1936 (F1 = 1.00)
   - closed-book: 1871
-- **How old was Laurel and Hardy producer Hal Roach when he died in 1992?** (tc_1090)
-  - gold: 100
-  - RAG: 100 (F1 = 1.00)
-  - closed-book: 84
-- **From 1903 to 1958, every Pope--bar one--took which name?** (tc_714)
-  - gold: Pius
-  - RAG: Pius (F1 = 1.00)
-  - closed-book: Pius
-- **In which decade did motor car pioneer Henry Ford die?** (tc_951)
-  - gold: 1940s
-  - RAG: 1940s (F1 = 1.00)
-  - closed-book: 1940s
-- **On a computer keyboard which letter on the same line is between C and B?** (tc_274)
-  - gold: V
-  - RAG: V (F1 = 1.00)
-  - closed-book: V
 
-### Retrieval helps (197 questions)
+### Retrieval helps (202 questions)
 
-- **Amelia Earhart was born in which state?** (tc_569)
-  - gold: Kansas
-  - RAG: Kansas (F1 = 1.00)
-  - closed-book: Ohio
-- **What was CBS TV news broadcaster Walter Cronkite's stock closing phrase?** (tc_115)
-  - gold: And that's the way it is
-  - RAG: And that's the way it is (F1 = 1.00)
-  - closed-book: That's the way it is
-- **Who had a 50s No 1 with Stagger Lee?** (tc_1081)
-  - gold: Lloyd Price
-  - RAG: Lloyd Price (F1 = 1.00)
-  - closed-book: Buddy Holly
-- **Which musical featured the song Thank Heaven for Little Girls?** (tc_86)
-  - gold: Gigi
-  - RAG: Gigi (F1 = 1.00)
-  - closed-book: Oklahoma!
-- **Who had a big 50s No 1 with A Big Hunk O' Love?** (tc_1042)
-  - gold: Elvis Presley
-  - RAG: Elvis Presley (F1 = 1.00)
-  - closed-book: Bobby Darin
+- **Which duo had a 60s No 1 with A World Without Love?** (tc_546)
+  - gold: Peter & Gordon
+  - RAG: Peter and Gordon (F1 = 1.00)
+  - closed-book: The Spencer Davis Group
+- **Which comedian starred in the ABC sitcom Chicken Soup?** (tc_929)
+  - gold: Jackie Mason
+  - RAG: Jackie Mason (F1 = 1.00)
+  - closed-book: Bill Cosby
+- **What was Paul Newman's first movie?** (tc_971)
+  - gold: The Silver Chalice
+  - RAG: The Silver Chalice (F1 = 1.00)
+  - closed-book: The Young Runaways
+- **"What was the name of the ""girl with kaleidoscope eyes"" in a Beatles song?"** (tc_339)
+  - gold: Lucy
+  - RAG: Lucy (F1 = 1.00)
+  - closed-book: Lucy in the Sky with Diamonds
+- **How many times did tennis legend Jimmy Connors win the US Open in the 1970s?** (tc_896)
+  - gold: Three
+  - RAG: Three (F1 = 1.00)
+  - closed-book: 5
 
 ### Retrieval hurts (14 questions)
 
-- **The title of what poetic drama by Robert Browning was used to name a Kentucky town?** (tc_417)
-  - gold: Pippa Passes
-  - RAG: Sordello (F1 = 0.00)
-  - closed-book: Pippa Passes
-- **What was the profession of New Yorker Garry Winogrand?** (tc_567)
-  - gold: Photographer
-  - RAG: Street photographer (F1 = 0.67)
-  - closed-book: Photographer
-- **With which instrument was Charlie Christian associated?** (tc_578)
-  - gold: Guitar
-  - RAG: Electric guitar (F1 = 0.67)
-  - closed-book: Guitar
-- **In the 90s how many points have been awarded for finishing second in a Grand Prix?** (tc_67)
-  - gold: 6
-  - RAG: 18 (F1 = 0.00)
-  - closed-book: 6
+- **How tall was Goliath, the Philistine giant slain by David with a stone hurled from a sling?** (tc_442)
+  - gold: Six cubits and a span,
+  - RAG: Six cubits and a span (9 ft) or four cubits and a span (6 ft) (F1 = 0.47)
+  - closed-book: Six cubits and a span
 - **What is the name of Kate Winslet's character in Titanic?** (tc_1112)
   - gold: Rose
   - RAG: Rose DeWitt Bukater (F1 = 0.50)
   - closed-book: Rose
+- **What was the profession of New Yorker Garry Winogrand?** (tc_567)
+  - gold: Photographer
+  - RAG: Street photographer (F1 = 0.67)
+  - closed-book: Photographer
+- **Where was the peace treaty signed that brought World War I to an end?** (tc_279)
+  - gold: Versailles
+  - RAG: Paris (F1 = 0.00)
+  - closed-book: Versailles
+- **Where is the multinational Nestle based?** (tc_63)
+  - gold: Switzerland
+  - RAG: Vevey, Switzerland (F1 = 0.67)
+  - closed-book: Switzerland
 
-## gemma-4-E2B-it (RAG per_question hybrid-bge-small+bge-m3, k=5)
+## gemma-4-E2B-it (RAG full hybrid-bge-small+bge-m3, k=10)
 
 ### Answer retrieved but the model is wrong (132 questions)
 
-- **When did field hockey become an Olympic event for men?** (tc_960)
-  - gold: 1908
-  - RAG: 1928 (F1 = 0.00)
-  - closed-book: 1908
-- **What finally knocked One Sweet Day off the No 1 position in the charts in the 90s?** (tc_707)
-  - gold: Because You Loved Me
-  - RAG: Celine Dion's "Because You Loved Me (F1 = 0.73)
-  - closed-book: Backstreet Boys
-- **How many vice presidents did Franklin D Roosevelt have?** (tc_314)
+- **The VS-300 was a type of what?** (tc_24)
+  - gold: Helicopter
+  - RAG: Single-engine helicopter (F1 = 0.50)
+  - closed-book: Jet fighter
+- **What American city produces most of the egg rolls sold in grocery stores in the United States?** (tc_196)
+  - gold: Houston Texas
+  - RAG: China (F1 = 0.00)
+  - closed-book: Baltimore
+- **How many times did tennis legend Jimmy Connors win the US Open in the 1970s?** (tc_896)
   - gold: Three
-  - RAG: One (F1 = 0.00)
-  - closed-book: Zero
-- **Which element is named after Pierre and Marie Curie?** (tc_1062)
-  - gold: Curium
-  - RAG: Curie (F1 = 0.00)
-  - closed-book: Polonium
-- **Which word used to be in the name of The San Francisco Ballet?** (tc_983)
-  - gold: Opera
-  - RAG: San Francisco Opera Ballet (F1 = 0.40)
-  - closed-book: San Francisco Opera
+  - RAG: Three times (F1 = 0.67)
+  - closed-book: One time
+- **Where in England was Dame Judi Dench born?** (tc_3)
+  - gold: York
+  - RAG: Yorkshire (F1 = 0.67)
+  - closed-book: London
+- **How is seriously rich Percy Miller better known?** (tc_1089)
+  - gold: Master P
+  - RAG: Third-richest figure in hip hop (F1 = 0.00)
+  - closed-book: Actor
 
-### Answer not retrieved but the model is right (3 questions)
+### Answer not retrieved but the model is right (8 questions)
 
 - **In which decade did motor car pioneer Henry Ford die?** (tc_951)
   - gold: 1940s
   - RAG: 1940s (F1 = 1.00)
   - closed-book: 1910s
-- **What year was the centenary of Arkansas joining the Union?** (tc_701)
-  - gold: 1936
-  - RAG: 1936 (F1 = 1.00)
-  - closed-book: 1861
+- **How old would Rocky Marciano have been had he lived to the end of the 20th century?** (tc_589)
+  - gold: 76
+  - RAG: 76 (F1 = 1.00)
+  - closed-book: Around 60
+- **How old was Laurel and Hardy producer Hal Roach when he died in 1992?** (tc_1090)
+  - gold: 100
+  - RAG: 100 (F1 = 1.00)
+  - closed-book: 84
+- **Which country does the airline Gronlandsfly come from?** (tc_592)
+  - gold: Greenland
+  - RAG: Greenland (F1 = 1.00)
+  - closed-book: Greenland
 - **On a computer keyboard, which letter is between G ad J?** (tc_535)
   - gold: H
   - RAG: H (F1 = 1.00)
   - closed-book: H
 
-### Retrieval helps (205 questions)
+### Retrieval helps (209 questions)
 
-- **In which country was Sam Neill born?** (tc_846)
-  - gold: N. Ireland
-  - RAG: Northern Ireland (F1 = 1.00)
-  - closed-book: South Africa
-- **In which country did he widespread use of ISDN begin in 1988?** (tc_15)
-  - gold: Japan
-  - RAG: Japan (F1 = 1.00)
-  - closed-book: United States
-- **What was CBS TV news broadcaster Walter Cronkite's stock closing phrase?** (tc_115)
-  - gold: And that's the way it is
-  - RAG: And that's the way it is (F1 = 1.00)
-  - closed-book: Good evening
-- **Which British liner was sunk by a German submarine in 1915?** (tc_1030)
-  - gold: Lusitania
-  - RAG: Lusitania (F1 = 1.00)
-  - closed-book: RMS Lusitania
-- **What year was the centenary of Arkansas joining the Union?** (tc_701)
-  - gold: 1936
-  - RAG: 1936 (F1 = 1.00)
-  - closed-book: 1861
+- **What was the name of Gene Autry's horse?** (tc_317)
+  - gold: Champion
+  - RAG: Champion (F1 = 1.00)
+  - closed-book: Goldie
+- **Who was the third wife of the leader of China's Long March?** (tc_857)
+  - gold: Jiang Qing
+  - RAG: Jiang Qing (F1 = 1.00)
+  - closed-book: Zhou Enlai
+- **What was the name of the she-ape that rescued the infant Tarzan and raised him to be Lord of the Apes?** (tc_368)
+  - gold: Kala
+  - RAG: Kala (F1 = 1.00)
+  - closed-book: Jane Porter
+- **By what pseudonym is writer Frederick Dannay Manfred Bennington Lee better known?** (tc_389)
+  - gold: Ellery Queen
+  - RAG: Ellery Queen (F1 = 1.00)
+  - closed-book: Frederick Dannay
+- **What number Star Trek movie was called The Wrath of Khan?** (tc_1101)
+  - gold: II
+  - RAG: Two (F1 = 1.00)
+  - closed-book: The Wrath of Khan
 
-### Retrieval hurts (28 questions)
+### Retrieval hurts (21 questions)
 
-- **John Singer Sargent worked in which branch of the arts?** (tc_811)
-  - gold: Painting
-  - RAG: Portrait painter (F1 = 0.67)
-  - closed-book: Painting
-- **When did field hockey become an Olympic event for men?** (tc_960)
-  - gold: 1908
-  - RAG: 1928 (F1 = 0.00)
-  - closed-book: 1908
-- **Who bought CBS in 1929 and remained on the board until 1983?** (tc_915)
-  - gold: William S. Paley
-  - RAG: Paramount (F1 = 0.00)
-  - closed-book: William S. Paley
-- **From 1903 to 1958, every Pope--bar one--took which name?** (tc_714)
-  - gold: Pius
-  - RAG: Pope John Paul II (F1 = 0.00)
-  - closed-book: Pius
+- **In which decade did golfer Gary Player last win the British Open?** (tc_277)
+  - gold: 70s
+  - RAG: 1990s (F1 = 0.00)
+  - closed-book: 1970s
+- **What was the profession of William Eugene Smith?** (tc_817)
+  - gold: Photographer
+  - RAG: Photojournalist (F1 = 0.00)
+  - closed-book: Photographer
 - **What is the Alaskan terminus of the Alaskan Highway?** (tc_712)
   - gold: Fairbanks
   - RAG: Delta Junction (F1 = 0.00)
   - closed-book: Fairbanks
+- **Which country was called Upper Volta until 1984?** (tc_215)
+  - gold: Burkina Faso
+  - RAG: Republic of Upper Volta (F1 = 0.20)
+  - closed-book: Burkina Faso
+- **When did field hockey become an Olympic event for men?** (tc_960)
+  - gold: 1908
+  - RAG: 1928 (F1 = 0.00)
+  - closed-book: 1908
