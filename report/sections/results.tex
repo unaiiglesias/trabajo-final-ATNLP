@@ -32,7 +32,7 @@ The main trends we describe below also hold on val-500, where we took all the de
     \midrule
     \multicolumn{6}{l}{\emph{Reference: search only in the question's own documents}} \\
     BM25              & 67.0 & 90.6 & 95.6 & 99.7 & -- \\
-    Hybrid + bge-m3   & 89.2 & 97.6 & 99.3 & 99.7 & 162 \\
+    Hybrid + bge-m3   & 89.2 & 97.6 & 99.3 & 99.7 & -- \\
     \bottomrule
   \end{tabular}
   \caption{Recall@$k$ (\%) on the test set, searching the full corpus of 2.3M passages. The rerankers reorder the top 50 of the hybrid retriever; ms/q is the extra reranking time per question on one RTX 4090. In the strict rows, a passage only counts if it comes from one of the evidence documents of the question. The last rows are the same searches restricted to those documents. Results for the other retrievers with rerankers and for val-500 are in the repository (\texttt{results/retrieval/}).}
@@ -47,7 +47,7 @@ The hybrid is better than both of its parts at every $k$ (Recall@5 of 93.9).
 The rerankers help a lot, especially in the first positions.
 Reranking the top 50 of the hybrid retriever raises Recall@1 from 73.7 to 83.2 with MiniLM and to 90.2 with bge-m3, and Recall@5 from 93.9 to 97.3 and 99.3.
 A reranker cannot find what is not in the top 50, so Recall@50 does not change (99.7).
-The larger model costs 221 ms per question against 36 ms, which is small compared with the generation, and it gives 7 more points at $k=1$ but only 2 at $k=5$.
+The larger model costs 221 ms per question against 36 ms, and it gives 7 more points at $k=1$ but only 2 at $k=5$.
 With a reranker, the first retriever matters less: even TF-IDF with bge-m3 reaches a Recall@5 of 97.6.
 
 Searching the full corpus does not lower Recall@$k$ as much as we expected (last rows of Table~\ref{tab:retrieval}): the Recall@5 of BM25 is the same (90.6) and that of the best system is even higher (99.3 vs.\ 97.6).
@@ -57,8 +57,9 @@ With this criterion the full corpus is clearly harder: Recall@5 drops from 90.6 
 
 \paragraph{Validation vs.\ test.}
 Recall is clearly lower on val-500 than on the test set (Recall@5 of the hybrid + bge-m3 system: 90.4 vs.\ 99.3; of BM25: 72.2 vs.\ 90.6).
-This is expected: the test questions were verified by hand to be answerable from their evidence, while val-500 is distantly supervised.
+Part of this is expected: the test questions were verified by hand to be answerable from their evidence, while val-500 is distantly supervised.
 Test questions also have more evidence documents (2.04 per question vs.\ 1.44) and a larger share of their passages contain the answer (30\% vs.\ 24\%), so even a random choice of passages would find it more often.
+However, these differences explain only part of the gap: when we reweight val-500 so that its mix of easy and hard questions matches the test set, only 30--60\% of the gap disappears, so val-500 is also harder in other ways.
 The answer appears in the evidence of 99.7\% of the test questions but only 97.6\% of the val-500 questions, and the val-500 questions are also harder for the models without retrieval (closed-book EM of Qwen3.5-4B: 36.8 on val-500 vs.\ 53.2 on test).
 Absolute numbers on the two sets are therefore not comparable, but the ranking of the systems is almost the same: in Recall@5, TF-IDF is the lowest, the hybrid is better than BM25 and the dense retriever, and the rerankers are on top (the dense retriever is ahead of BM25 on val-500 and tied on test).
 
@@ -120,7 +121,7 @@ Retrieval helps the small models most, since they know the least.
 Figure~\ref{fig:em-vs-k} shows that the best number of passages depends on the retriever.
 Without a reranker, EM grows with $k$ up to 10 (the average of the three models for the hybrid retriever is 69.7, 75.2, 75.4 and 77.2 for $k=1,3,5,10$), because more passages make it more likely that the answer is among them.
 With bge-m3 it grows faster and stops earlier (75.8, 78.8, 79.7 and 79.2): with only three reranked passages the system (78.8) is already better than the hybrid retriever alone with ten (77.2), so the reranker allows shorter prompts.
-Between $k=5$ and $k=10$ the difference is small on average (0.5 points) and has a different sign for each model (Gemma loses 1.7 points, Qwen3.5-4B gains 0.7), so the choice of $k=10$ on val-500 is not important.
+Between $k=5$ and $k=10$ the difference is small on average (0.4 points, in favour of $k=5$ on test) and has a different sign for each model (Gemma loses 1.7 points with $k=10$, Qwen3.5-4B gains 0.7), so the choice of $k=10$ on val-500 makes little difference.
 The two rerankers are also very similar for the final answers: on test the average EM of MiniLM and bge-m3 differs by 0.2 points at $k=5$ and 0.3 at $k=10$, although bge-m3 is better in Recall@1 and on val-500.
 
 \paragraph{The oracle is not a strict upper bound.}
