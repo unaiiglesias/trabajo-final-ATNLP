@@ -40,7 +40,7 @@ RERANKER_STYLES = {
 }
 # our main system, chosen on val_dev500. We take the examples from it
 MAIN_RETRIEVER = "full hybrid-bge-small+bge-m3"
-MAIN_K = 5
+MAIN_K = 10
 
 
 # ---------- loading the results ----------
