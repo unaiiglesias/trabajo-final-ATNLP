@@ -1,14 +1,15 @@
 \section{Conclusions}
 
 We built a RAG system for TriviaQA that searches 2.3 million Wikipedia passages, and evaluated the retriever and the generator separately.
-\todo{one sentence on retrieval: best retriever and its Recall@5; how much the reranker adds}
-\todo{one sentence on QA: RAG gains X--Y EM points over closed-book and stays Z points below the oracle}
-Retrieval matters most for the smallest models, which know the least: \todo{e.g.\ Qwen3.5-2B with RAG beats Qwen3.5-4B without it}.
-Finding the answer is not enough, though: in many questions the answer is in the passages and the model still fails, and most of these failures are answers worded differently from the gold one.
+The best retriever is the hybrid of BM25 and a dense model (Recall@5 of 93.9\% on test), and a cross-encoder reranker over its top 50 passages raises it to 99.3\% (97.3\% with a small reranker).
+Choosing the passages with the reranker is better than asking the retriever for them directly: with three reranked passages the system is better than the retriever alone with ten.
+With the passages of this system, RAG improves the closed-book EM by 29 to 46 points and stays 1.4 to 4.0 points below the oracle.
+Retrieval matters most for the smallest models, which know the least: Qwen3.5-2B with RAG (77.8 EM) is far above Qwen3.5-4B without it (53.2).
+Finding the answer is not enough, though: in some questions the answer is in the passages and the model still fails, and most of these failures are only partly wrong (an F1 above zero in 35 of 51 for Qwen3.5-4B), often because the answer is worded differently from the gold one.
 
 \paragraph{Limitations.}
 The test set has only 297 questions, so small differences between systems are not reliable.
-Recall@$k$ and the oracle rely on string matching, which can count passages that mention the answer without supporting it.
+Recall@$k$ and the oracle rely on string matching, which can count passages that mention the answer without supporting it; in the full corpus this makes Recall@$k$ look much better than the strict version that only counts the question's own documents (Recall@5 of 99.3\% against 91.6\%).
 Our generators are small (2--4B parameters), and we only use the Wikipedia domain of TriviaQA.
 Finally, TriviaQA is public and old, so the closed-book results may be inflated by data contamination.
 

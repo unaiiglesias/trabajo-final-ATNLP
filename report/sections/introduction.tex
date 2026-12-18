@@ -22,4 +22,5 @@ We want to answer the following questions:
 To answer them, we compare sparse, dense and hybrid retrievers, and three small open LLMs.
 We also explore an extension: a reranker that sorts the retrieved passages again before they are given to the model.
 
-\todo{two or three sentences with the main findings}
+The hybrid retriever with a reranker finds the answer in the top 5 passages for 99.3\% of the test questions, and RAG improves the Exact Match of the three models by 29 to 46 points over closed-book, getting close to the oracle.
+A reranker is better than asking the retriever for more passages, and finding the answer is not enough: many of the remaining errors are answers that are partly right.
