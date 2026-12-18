@@ -1,3 +1,168 @@
 \section{Results}
 
-\todo{results}
+% red placeholder for a number that comes from the full-corpus runs
+\providecommand{\tbd}{\textcolor{red}{??}}
+
+The test set is small: one question is worth 0.34 points, so differences of one or two points between systems should not be over-interpreted.
+The trends we describe below also hold on val-500 \todo{check with the final runs}.
+
+\subsection{Retrieval}
+\label{sec:retrieval-results}
+
+\begin{table}[t]
+  \centering
+  \small
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular}{lccccc}
+    \toprule
+    Retriever & R@1 & R@5 & R@10 & R@50 & ms/q \\
+    \midrule
+    TF-IDF            & \tbd & \tbd & \tbd & \tbd & -- \\
+    BM25              & \tbd & \tbd & \tbd & \tbd & -- \\
+    Dense (bge-small) & \tbd & \tbd & \tbd & \tbd & -- \\
+    Hybrid            & \tbd & \tbd & \tbd & \tbd & -- \\
+    \midrule
+    Hybrid + MiniLM   & \tbd & \tbd & \tbd & \tbd & \tbd \\
+    Hybrid + bge-m3   & \tbd & \tbd & \tbd & \tbd & \tbd \\
+    \midrule
+    \multicolumn{6}{l}{\emph{Reference: search only in the question's own documents}} \\
+    BM25              & 67.0 & 90.6 & 95.6 & 99.7 & -- \\
+    Hybrid + bge-m3   & 89.2 & 97.6 & 99.3 & 99.7 & 162 \\
+    \bottomrule
+  \end{tabular}
+  \caption{Recall@$k$ (\%) on the test set, searching the full corpus of 2.3M passages. The rerankers reorder the top 50 of the hybrid retriever; ms/q is the extra reranking time per question. \todo{add the reranked TF-IDF/BM25/dense runs if they are interesting, and the val-500 numbers (here or in an appendix)}}
+  \label{tab:retrieval}
+\end{table}
+
+Table~\ref{tab:retrieval} shows Recall@$k$ on the test set.
+\todo{which retriever is best at small and large k; sparse vs dense; does the hybrid beat both parts?}
+
+\todo{how much do the rerankers help at k=1 and k=5, and is bge-m3 worth its extra cost over MiniLM?}
+
+Searching the full corpus is much harder than searching only the question's own documents (bottom rows of Table~\ref{tab:retrieval}).
+In that easier setting there are only a few hundred candidate passages and almost all of them come from the right article, so even BM25 reaches a Recall@50 of 99.7\%, which is the ceiling given by the documents.
+\todo{size of the drop in the full corpus, e.g.\ R@5 of the best system from 97.6 to X}
+
+\paragraph{Validation vs.\ test.}
+Recall is clearly lower on val-500 than on the test set \todo{numbers}.
+This is expected: the test questions were verified by hand to be answerable from their evidence, while val-500 is distantly supervised.
+The answer appears in the evidence of 99.7\% of the test questions but only 97.6\% of the val-500 questions, and the val-500 questions are also harder for the models without retrieval (closed-book EM of Qwen3.5-4B: 36.8 on val-500 vs.\ 53.2 on test).
+Absolute numbers on the two sets are therefore not comparable, but the ranking of the systems is \todo{check}.
+
+\paragraph{How reliable is Recall@$k$?}
+Our answer matching is a string match, so it can count a passage that mentions the answer without supporting it.
+This is more likely in the full corpus, where many passages from unrelated articles are candidates, and for short answers such as numbers or common words.
+Also, because every passage starts with its article title, all the passages of an article whose title is the answer count as hits.
+In the per-question setting this happens for 82 of the 297 test questions; ignoring the title would lower Recall@1 of BM25 from 67.0 to 63.6 and of the best system from 89.2 to 87.2, and Recall@5 by about one point.
+The generator also sees the title, so these passages do give it the answer, but Recall@$k$ is slightly optimistic.
+
+\subsection{Question answering}
+
+\begin{table*}[t]
+  \centering
+  \small
+  \begin{tabular}{lcccccc}
+    \toprule
+    & \multicolumn{2}{c}{Qwen3.5-2B} & \multicolumn{2}{c}{Qwen3.5-4B} & \multicolumn{2}{c}{Gemma-4-E2B-it} \\
+    \cmidrule(lr){2-3} \cmidrule(lr){4-5} \cmidrule(lr){6-7}
+    Condition & EM & F1 & EM & F1 & EM & F1 \\
+    \midrule
+    Closed-book                   & 32.0 & 37.6 & 53.2 & 57.8 & 46.8 & 51.9 \\
+    \midrule
+    RAG, BM25                     & \tbd & \tbd & \tbd & \tbd & \tbd & \tbd \\
+    RAG, dense (bge-small)        & \tbd & \tbd & \tbd & \tbd & \tbd & \tbd \\
+    RAG, hybrid                   & \tbd & \tbd & \tbd & \tbd & \tbd & \tbd \\
+    RAG, hybrid + MiniLM          & \tbd & \tbd & \tbd & \tbd & \tbd & \tbd \\
+    RAG, hybrid + bge-m3          & \tbd & \tbd & \tbd & \tbd & \tbd & \tbd \\
+    \midrule
+    Oracle                        & 81.5 & 89.1 & 84.2 & 92.2 & 79.1 & 87.0 \\
+    \bottomrule
+  \end{tabular}
+  \caption{Exact Match and F1 on the test set with $k=5$ passages. All conditions use the same generator and prompt. \todo{update k (and the oracle row) if the chosen k is not 5; mark the configuration chosen on val-500}}
+  \label{tab:qa}
+\end{table*}
+
+\begin{figure*}[t]
+  \centering
+  \IfFileExists{figures/em_vs_k.png}{%
+    \includegraphics[width=\textwidth]{figures/em_vs_k.png}%
+  }{%
+    \fbox{\parbox{0.9\textwidth}{\centering\todo{copy results/analysis/test/em\_vs\_k.png to report/figures/ after the full-corpus runs}}}%
+  }
+  \caption{Test EM as a function of the number of passages $k$ in the prompt.}
+  \label{fig:em-vs-k}
+\end{figure*}
+
+Table~\ref{tab:qa} compares RAG with the two baselines, and Figure~\ref{fig:em-vs-k} shows the effect of $k$.
+
+\paragraph{Closed-book.}
+Without context, the larger model knows much more: Qwen3.5-4B answers 53.2\% of the questions correctly, against 32.0\% for Qwen3.5-2B and 46.8\% for Gemma-4-E2B-it.
+These numbers are probably optimistic: TriviaQA has been public since 2017, so its questions and answers are likely to be in the pre-training data of these models \citep{sainz-etal-2023-nlp}, and the models may have memorised some answers.
+\citet{roberts-etal-2020-much} already showed that large models answer many TriviaQA questions from their parameters alone.
+
+\paragraph{RAG between the baselines.}
+\todo{EM gain of RAG over closed-book for each model; how much of the gap to the oracle is closed; does the 2B model with RAG beat the 4B model without it?}
+Retrieval helps the small models most, since they know the least.
+
+\paragraph{Effect of $k$.}
+\todo{describe Figure~\ref{fig:em-vs-k}: more passages raise recall, but also add distractors and cost (generation time grows with k)}
+
+\paragraph{The oracle is not a strict upper bound.}
+With oracle passages, EM grows with $k$ from 74.8 to 81.8 (Qwen3.5-2B) and from 79.5 to 83.8 (Qwen3.5-4B), but it is not monotonic: Gemma gets 76.1 with one passage and 75.8 with three, and Qwen3.5-4B gets 84.2 with five and 83.8 with ten.
+\todo{if it happens in the final runs: RAG beats the oracle for ... at k=...}
+There are several reasons.
+First, oracle passages are selected by string matching, so a passage may contain an alias of the answer without actually answering the question (for example, when the answer is the article title, see above).
+Second, they are sorted by BM25, not by how useful they are.
+Finally, the generator itself makes mistakes even with the right passage, and a retrieved passage that does not contain the exact alias can still be helpful.
+
+\subsection{When does retrieval help?}
+
+\begin{table}[t]
+  \centering
+  \small
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular}{lccc}
+    \toprule
+    & Qwen-2B & Qwen-4B & Gemma \\
+    \midrule
+    \multicolumn{4}{l}{\emph{RAG vs.\ closed-book}} \\
+    Helps                 & \tbd & \tbd & \tbd \\
+    Hurts                 & \tbd & \tbd & \tbd \\
+    No effect, both right & \tbd & \tbd & \tbd \\
+    No effect, both wrong & \tbd & \tbd & \tbd \\
+    \midrule
+    \multicolumn{4}{l}{\emph{Answer in the passages vs.\ correct}} \\
+    Retrieved, right      & \tbd & \tbd & \tbd \\
+    Retrieved, wrong      & \tbd & \tbd & \tbd \\
+    Not retrieved, right  & \tbd & \tbd & \tbd \\
+    Not retrieved, wrong  & \tbd & \tbd & \tbd \\
+    \bottomrule
+  \end{tabular}
+  \caption{Number of test questions in each case, for our main system \todo{name it}. Source: \texttt{results/analysis/test/rag\_vs\_closed\_book.md} and \texttt{retrieval\_vs\_qa.md}.}
+  \label{tab:analysis}
+\end{table}
+
+Table~\ref{tab:analysis} counts, question by question, how retrieval changes the answer.
+\todo{helps is much larger than hurts; the larger model gains less because it already knows more; most of the remaining errors are in ``retrieved, wrong''}
+
+\todo{Check the examples below against results/analysis/test/examples.md of the final runs. They come from the per-question runs; replace the ones that no longer appear.}
+
+\paragraph{Retrieval helps.}
+The typical case is a fact that the model does not know.
+Asked which villain Terry Molloy, David Gooderson and Julian Bleach played in \emph{Doctor Who}, Qwen3.5-4B answers ``The Master'' without context and ``Davros'' with it; asked for the first winners of the FA Cup, it changes from an invented ``Stoke Moor'' to ``Wanderers''.
+
+\paragraph{The answer is retrieved but the model is wrong.}
+This is the largest group of errors.
+Many of them are not real errors but answers worded differently from the gold one: ``Parson Brown'' for \emph{Brown}, ``Northern lapwing'' for \emph{Lapwing}, ``King Idris I'' for \emph{Idris I}, or ``Mauritania'' when the gold answer is spelled \emph{Mauretania} and the alias list does not contain the usual spelling.
+EM gives zero to all of them, and F1 only partial credit.
+\todo{how many of the ``retrieved, wrong'' answers have F1 > 0, e.g.\ X of Y for Qwen3.5-4B}
+Other errors are real: the model answers a more general or more specific concept than the question asks (``Waterfowl'' for \emph{Duck}, ``Peripheral nervous system'' for \emph{The legs}) or copies the wrong entity from the passage.
+
+\paragraph{The answer is not retrieved but the model is right.}
+This group is very small \todo{numbers}.
+These are questions that the model can answer from memory, such as the name of Boyle's law or the next period after the Jurassic, and the irrelevant passages do not mislead it.
+
+\paragraph{Retrieval hurts.}
+Here the model knew the answer but the context changed it.
+Sometimes a distractor wins: for ``To whom was Bob Dylan supposed to be singing \emph{It Ain't Me Babe}?'', Qwen3.5-4B answers \emph{Joan Baez} without context but ``Suze Rotolo'', another person from the passages about Dylan, with it.
+More often, the context makes the answer longer or more precise and EM fails: ``40 days'' instead of \emph{40}, or ``Tartaric, malic, and citric acids'' instead of \emph{Tartaric acid}.

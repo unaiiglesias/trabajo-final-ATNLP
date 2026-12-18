@@ -27,7 +27,11 @@
 \maketitle
 
 \begin{abstract}
-\todo{abstract, once we have the final results}
+We build and evaluate a Retrieval-Augmented Generation (RAG) system for open-domain question answering on the Wikipedia domain of TriviaQA.
+The retriever searches 2.3 million passages from 74,021 Wikipedia articles, and we compare sparse (TF-IDF, BM25), dense and hybrid retrievers, plus two cross-encoder rerankers.
+Three small LLMs (2--4B parameters) generate the answers, and we compare RAG against a closed-book baseline and an oracle that receives passages known to contain the answer.
+\todo{main numbers: best Recall@5, EM gain over closed-book, distance to the oracle}
+A question-by-question analysis shows that retrieval helps far more often than it hurts, and that many of the remaining errors are correct answers that Exact Match does not recognise.
 \end{abstract}
 
 \input{sections/introduction}

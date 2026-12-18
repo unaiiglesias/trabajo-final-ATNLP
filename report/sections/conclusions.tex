@@ -1,3 +1,19 @@
 \section{Conclusions}
 
-\todo{conclusions and limitations}
+We built a RAG system for TriviaQA that searches 2.3 million Wikipedia passages, and evaluated the retriever and the generator separately.
+\todo{one sentence on retrieval: best retriever and its Recall@5; how much the reranker adds}
+\todo{one sentence on QA: RAG gains X--Y EM points over closed-book and stays Z points below the oracle}
+Retrieval matters most for the smallest models, which know the least: \todo{e.g.\ Qwen3.5-2B with RAG beats Qwen3.5-4B without it}.
+Finding the answer is not enough, though: in many questions the answer is in the passages and the model still fails, and most of these failures are answers worded differently from the gold one.
+
+\paragraph{Limitations.}
+The test set has only 297 questions, so small differences between systems are not reliable.
+Recall@$k$ and the oracle rely on string matching, which can count passages that mention the answer without supporting it.
+Our generators are small (2--4B parameters), and we only use the Wikipedia domain of TriviaQA.
+Finally, TriviaQA is public and old, so the closed-book results may be inflated by data contamination.
+
+\paragraph{Future work.}
+The clearest next step is an LLM-as-a-judge evaluation \citep{zheng2023judging}.
+Many of our ``errors'' are correct answers with a different form (``Parson Brown'' for \emph{Brown}, ``40 days'' for \emph{40}), which EM marks as wrong and F1 only partly rewards.
+A judge that sees the question, the gold answer and its aliases would measure the real accuracy better, and should be validated against human annotations of a sample of outputs.
+Other directions are comparing RAG with giving the whole evidence documents to a long-context model, and letting the model decide when to retrieve or rewrite the query before retrieving.
