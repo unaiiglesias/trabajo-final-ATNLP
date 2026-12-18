@@ -1,0 +1,17 @@
+{
+  "run": "val_dev500__pooled__tfidf__c100",
+  "split": "val_dev500",
+  "setting": "pooled",
+  "retriever": "tfidf",
+  "chunk_size": 100,
+  "overlap": 20,
+  "questions": 500,
+  "seconds": 6.8,
+  "recall": {
+    "R@1": 42.2,
+    "R@5": 69.4,
+    "R@10": 78.6,
+    "R@20": 84.8,
+    "R@50": 91.2
+  }
+}

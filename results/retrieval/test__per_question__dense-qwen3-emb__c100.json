@@ -1,0 +1,17 @@
+{
+  "run": "test__per_question__dense-qwen3-emb__c100",
+  "split": "test",
+  "setting": "per_question",
+  "retriever": "dense:qwen3-emb",
+  "chunk_size": 100,
+  "overlap": 20,
+  "questions": 297,
+  "seconds": 2915.6,
+  "recall": {
+    "R@1": 82.49,
+    "R@5": 96.63,
+    "R@10": 98.65,
+    "R@20": 99.33,
+    "R@50": 99.66
+  }
+}

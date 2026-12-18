@@ -1,0 +1,17 @@
+{
+  "run": "test__pooled__hybrid-bge-small__c100",
+  "split": "test",
+  "setting": "pooled",
+  "retriever": "hybrid:bge-small",
+  "chunk_size": 100,
+  "overlap": 20,
+  "questions": 297,
+  "seconds": 152.6,
+  "recall": {
+    "R@1": 75.42,
+    "R@5": 94.95,
+    "R@10": 99.33,
+    "R@20": 99.66,
+    "R@50": 99.66
+  }
+}

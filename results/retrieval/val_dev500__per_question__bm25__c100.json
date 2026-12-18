@@ -1,0 +1,17 @@
+{
+  "run": "val_dev500__per_question__bm25__c100",
+  "split": "val_dev500",
+  "setting": "per_question",
+  "retriever": "bm25",
+  "chunk_size": 100,
+  "overlap": 20,
+  "questions": 500,
+  "seconds": 7.1,
+  "recall": {
+    "R@1": 44.6,
+    "R@5": 75.4,
+    "R@10": 84.0,
+    "R@20": 90.2,
+    "R@50": 95.8
+  }
+}

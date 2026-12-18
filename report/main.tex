@@ -1,0 +1,46 @@
+\pdfoutput=1
+\documentclass[11pt]{article}
+
+\usepackage{acl2023}
+\usepackage{times}
+\usepackage{latexsym}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{microtype}
+\usepackage{inconsolata}
+\usepackage{graphicx}
+\usepackage{booktabs}
+
+% marks what is still missing. Nothing in red should be left in the final version
+\newcommand{\todo}[1]{\textcolor{red}{[TODO: #1]}}
+
+\title{Retrieval-Augmented Question Answering on TriviaQA}
+
+\author{Unai Iglesias \\
+  University of the Basque Country (EHU) \\
+  \texttt{uiglesias011@ikasle.ehu.eus} \\\And
+  Unai Dorronsoro \\
+  University of the Basque Country (EHU) \\
+  \texttt{udorronsoro003@ikasle.ehu.eus} \\}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We build and evaluate a Retrieval-Augmented Generation (RAG) system for open-domain question answering on the Wikipedia domain of TriviaQA.
+The retriever searches 2.3 million passages from 74,021 Wikipedia articles, and we compare sparse (TF-IDF, BM25), dense and hybrid retrievers, plus two cross-encoder rerankers.
+Three small LLMs (2--4B parameters) generate the answers, and we compare RAG against a closed-book baseline and an oracle that receives passages known to contain the answer.
+On the test set, a hybrid retriever finds the answer in its top 5 passages for 93.9\% of the test questions, and a cross-encoder reranker raises this to 99.3\% (91.6\% if we only count the evidence documents of each question).
+With the reranked passages, RAG improves the Exact Match of the three models by 29 to 46 points over closed-book and stays within 1.4 to 4.0 points of an oracle that is given passages with the answer.
+A question-by-question analysis shows that retrieval helps far more often than it hurts, and that many of the remaining errors are correct answers that Exact Match does not recognise.
+\end{abstract}
+
+\input{sections/introduction}
+\input{sections/methodology}
+\input{sections/results}
+\input{sections/conclusions}
+
+\bibliographystyle{acl_natbib}
+\bibliography{references}
+
+\end{document}
