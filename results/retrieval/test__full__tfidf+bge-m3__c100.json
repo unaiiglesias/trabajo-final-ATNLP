@@ -1,0 +1,18 @@
+{
+  "run": "test__full__tfidf+bge-m3__c100",
+  "split": "test",
+  "setting": "full",
+  "retriever": "tfidf+bge-m3",
+  "chunk_size": 100,
+  "overlap": 20,
+  "questions": 297,
+  "seconds": 60.4,
+  "recall": {
+    "R@1": 88.55,
+    "R@5": 97.64,
+    "R@10": 98.32,
+    "R@20": 98.99,
+    "R@50": 98.99
+  },
+  "rerank_ms_per_question": 203.3
+}

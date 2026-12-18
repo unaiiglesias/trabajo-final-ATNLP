@@ -1,0 +1,17 @@
+{
+  "run": "test__full__bm25__c100",
+  "split": "test",
+  "setting": "full",
+  "retriever": "bm25",
+  "chunk_size": 100,
+  "overlap": 20,
+  "questions": 297,
+  "seconds": 35.7,
+  "recall": {
+    "R@1": 67.34,
+    "R@5": 90.57,
+    "R@10": 93.94,
+    "R@20": 97.31,
+    "R@50": 98.99
+  }
+}

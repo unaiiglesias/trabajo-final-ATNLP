@@ -1,0 +1,18 @@
+{
+  "run": "val_dev500__full__tfidf+minilm__c100",
+  "split": "val_dev500",
+  "setting": "full",
+  "retriever": "tfidf+minilm",
+  "chunk_size": 100,
+  "overlap": 20,
+  "questions": 500,
+  "seconds": 16.6,
+  "recall": {
+    "R@1": 68.2,
+    "R@5": 82.2,
+    "R@10": 84.2,
+    "R@20": 87.8,
+    "R@50": 89.4
+  },
+  "rerank_ms_per_question": 33.2
+}

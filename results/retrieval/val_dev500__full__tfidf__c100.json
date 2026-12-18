@@ -1,0 +1,17 @@
+{
+  "run": "val_dev500__full__tfidf__c100",
+  "split": "val_dev500",
+  "setting": "full",
+  "retriever": "tfidf",
+  "chunk_size": 100,
+  "overlap": 20,
+  "questions": 500,
+  "seconds": 347.5,
+  "recall": {
+    "R@1": 39.2,
+    "R@5": 65.8,
+    "R@10": 73.8,
+    "R@20": 81.8,
+    "R@50": 89.4
+  }
+}

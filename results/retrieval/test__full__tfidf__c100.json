@@ -1,0 +1,17 @@
+{
+  "run": "test__full__tfidf__c100",
+  "split": "test",
+  "setting": "full",
+  "retriever": "tfidf",
+  "chunk_size": 100,
+  "overlap": 20,
+  "questions": 297,
+  "seconds": 233.2,
+  "recall": {
+    "R@1": 53.54,
+    "R@5": 84.18,
+    "R@10": 90.24,
+    "R@20": 95.62,
+    "R@50": 98.99
+  }
+}

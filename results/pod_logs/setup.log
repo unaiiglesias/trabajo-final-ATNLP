@@ -1,0 +1,10 @@
+NVIDIA GeForce RTX 4090
+2026-12-18 00:23:01 URL:https://nlp.cs.washington.edu/triviaqa/data/triviaqa-rc.tar.gz [2665779500/2665779500] -> "data/raw/triviaqa-rc.tar.gz" [1]
+Extracted 74021 wikipedia documents (74021 with renamed file names)
+Loading wikipedia-train.json ...
+Loading verified-wikipedia-dev.json ...
+val            7900 questions, 1.68 docs/question
+train         53988 questions, 1.80 docs/question
+val_dev500      500 questions, 1.44 docs/question
+test            297 questions, 2.04 docs/question
+Setup finished

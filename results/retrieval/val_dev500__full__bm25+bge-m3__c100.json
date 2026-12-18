@@ -1,0 +1,18 @@
+{
+  "run": "val_dev500__full__bm25+bge-m3__c100",
+  "split": "val_dev500",
+  "setting": "full",
+  "retriever": "bm25+bge-m3",
+  "chunk_size": 100,
+  "overlap": 20,
+  "questions": 500,
+  "seconds": 100.7,
+  "recall": {
+    "R@1": 76.6,
+    "R@5": 85.6,
+    "R@10": 87.4,
+    "R@20": 88.8,
+    "R@50": 90.0
+  },
+  "rerank_ms_per_question": 201.4
+}

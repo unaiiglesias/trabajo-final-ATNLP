@@ -1,0 +1,14 @@
+{
+  "run": "test__Qwen3.5-2B__rag__full__bm25__c100__k10",
+  "split": "test",
+  "model": "Qwen/Qwen3.5-2B",
+  "backend": "vllm",
+  "mode": "rag",
+  "retrieval": "test__full__bm25__c100",
+  "k": 10,
+  "questions": 297,
+  "no_context": 0,
+  "seconds": 7.2,
+  "exact_match": 74.41,
+  "f1": 81.47
+}

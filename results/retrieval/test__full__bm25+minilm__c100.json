@@ -1,0 +1,18 @@
+{
+  "run": "test__full__bm25+minilm__c100",
+  "split": "test",
+  "setting": "full",
+  "retriever": "bm25+minilm",
+  "chunk_size": 100,
+  "overlap": 20,
+  "questions": 297,
+  "seconds": 10.6,
+  "recall": {
+    "R@1": 82.15,
+    "R@5": 96.63,
+    "R@10": 97.31,
+    "R@20": 98.32,
+    "R@50": 98.99
+  },
+  "rerank_ms_per_question": 35.6
+}
